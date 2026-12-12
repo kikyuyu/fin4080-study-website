@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta property="og:title" content="FIN4080 行为金融学学习站"><meta property="og:description" content="CUHK-SZ FIN4080 行为金融学课程学习站：14 个 Part 的讲解、SVG 图示、自测练习与个人进度记录"><meta name="description" content="CUHK-SZ FIN4080 行为金融学课程学习站：14 个 Part 的讲解、SVG 图示、自测练习与个人进度记录"><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/7.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+<title>FIN4080 行为金融学学习站</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+/* Fallback: 若本地 MathJax 包不可用，从 jsDelivr 兜底加载。 */
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261017a"></script>
+</head>
+<body data-page="part10" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Part 10 · Lecture 8（Other Preference Specifications）</div>
+      <h1>其他偏好模型：模糊厌恶与时间偏好</h1>
+      <p>Part 3 建立了前景理论的偏好框架，本 Part 补上课程 roadmap 里的另外两支：<b>概率未知时的模糊厌恶（ambiguity aversion）</b>与<b>跨期选择中的双曲折现（hyperbolic discounting）</b>。关键模型只有两个：Gilboa–Schmeidler (1989) 的 <b>multiple priors（多先验）</b>——投资者心里装着多个概率模型，按最坏情形做决策；以及 Laibson (1997) 的 <b>quasi-hyperbolic (β, δ) 模型</b>——当下之我对所有未来效用额外打折，从而产生 present bias 与 time inconsistency。两个模型各自连接三个应用：模糊厌恶解释 <b>不参与市场、本土偏差与危机放大</b>；present bias 解释 <b>储蓄拖延、信用卡借贷与承诺装置需求</b>。</p>
+      <div class="tags">
+        <span>Ambiguity Aversion</span><span>Multiple Priors</span><span>Gilboa–Schmeidler 1989</span><span>Quasi-Hyperbolic Discounting</span><span>Present Bias</span><span>Commitment Devices</span>
+      </div>
+    </div>
+
+    <div id="mindmap-host"></div>
+
+    <!-- ============ S1 ============ -->
+    <section id="overview">
+      <h2 class="sec">导览：风险、模糊与时间的三分法 <span class="badge">Chapter Overview</span></h2>
+      <div class="box def">
+        <div class="box-title">本 Part 在课程结构中的位置</div>
+        <p>本讲属于 IV「模型与预测」中的 IVA「投资者行为模型」之偏好部分。课程对偏好的建模有一条三分 roadmap：</p>
+        <ul>
+          <li><b>客观概率已知</b>下的风险偏好：<b>Prospect Theory</b>（Part 3、8）、<b>Salience Theory</b>（Part 9）；</li>
+          <li><b>客观概率未知</b>下的态度：<b>Ambiguity Aversion</b>（本 Part 上半），应用包括 non-participation、diversification、financial crises；</li>
+          <li><b>时间偏好</b>：<b>Hyperbolic Discounting</b>（本 Part 下半），应用包括 saving、borrowing、commitment。</li>
+        </ul>
+        <p>定义先分清：<b>risk</b> = probabilities are objectively known（概率客观已知）；<b>ambiguity</b> = probabilities are not objectively known（概率本身未知）。Ellsberg 悖论（Part 3）已经证明人们厌恶后者；本 Part 给出数学模型。</p>
+      </div>
+    </section>
+
+    <!-- ============ S2 ============ -->
+    <section id="ambiguity-model">
+      <h2 class="sec">模糊厌恶的模型：Multiple Priors（Gilboa &amp; Schmeidler, 1989） <span class="badge">Ambiguity Aversion: Models</span></h2>
+
+      <p>关于模糊厌恶的数学模型文献「大而复杂」（课件原话），课程只要求掌握最经典的 <b>multiple priors（多先验 / maxmin expected utility）</b>。</p>
+
+      <div class="formula hi">
+        \[\max_{a\in A}\ \min_{\pi\in\Pi}\ \mathbb{E}_{\pi}\big[\,U(\tilde{X}(a))\,\big]\]
+        <div class="fnote">\(a\) = 行动（如组合选择）；\(\Pi\) = 投资者心中<b>所有可能的概率模型（概率分布）组成的集合</b>；\(\mathbb{E}_\pi\) = 按其中某一个模型 \(\pi\) 计算的期望效用。<b>决策规则：先对每个行动，在所有可能模型中取最坏期望效用；再选择最坏情形期望效用最大的行动。</b>这就是「maxmin」——最大化最小值。</div>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">直觉</div>
+        <p>投资者脑子里不是<b>一个</b>概率分布，而是<b>一族</b>分布（多种「模型」）。他对这族分布没有把握该信哪个，于是按<b>最坏的那个</b>给每个选项打分。模糊程度越大（\(\Pi\) 越宽），最坏情形越差，行动就越保守——这正是 Ellsberg 悖论中「选已知概率的罐子」的行为。</p>
+      </div>
+
+      <div class="fig" data-fig="ambiguity_maxmin" data-cap="Multiple priors：投资者心中有一族概率模型 Π，对每个行动按最坏模型（min_π）打分，再选最优（max_a）——保守程度随 Π 的宽度上升。"></div>
+
+      <h3 class="sub">数值例：模糊本身就能阻止股票投资</h3>
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXAMPLE</span> 一个简单的投资决策（课件原例）</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-step">题目</span>
+            <p>投资者有 \$100，一年期二选一：<b>安全资产</b>：一年后 \$102；<b>股票</b>：涨则 \$120，跌则 \$90。设线性效用 \(U(W)=W\)（排除普通风险厌恶的干扰，单独隔离 ambiguity 的作用）。情形一：上涨概率已知 \(p=0.5\)；情形二：只知道 \(p\in[0.3,0.7]\)。分别决策。</p>
+          </div>
+          <ol class="steps">
+            <li><b>概率已知（纯风险）</b>：\(\mathbb{E}[W_{\text{stock}}]=0.5\times120+0.5\times90=105>102\) ⇒ <b>买股票</b>。注意此时连风险厌恶都没有（线性效用），决策者只看期望值。</li>
+            <li><b>概率未知（模糊）</b>：按 maxmin 规则取最坏模型：\(\min_{p\in[0.3,0.7]}\mathbb{E}_p[W_{\text{stock}}]=0.3\times120+0.7\times90=36+63=99<102\) ⇒ <b>改选安全资产</b>。</li>
+            <li><b>Takeaway</b>：在这个例子里，<b>仅仅是模糊（不知道概率）本身就足以让投资者放弃正期望的股票</b>——不需要任何普通风险厌恶。模糊厌恶为「股市不参与之谜」提供了不需要风险厌恶的候选解释。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ S3 ============ -->
+    <section id="ambiguity-apps">
+      <h2 class="sec">模糊厌恶的三个应用 <span class="badge">Ambiguity Aversion: Applications</span></h2>
+
+      <h3 class="sub">3.1 股市不参与 Stock market non-participation</h3>
+      <p>对股票收益率<b>分布</b>的不确定性本身可能阻碍投资。上面的数值例就是微观机制：当股价模型不可信时，maxmin 决策者按最坏分布评估股票，宁愿放弃看似为正的风险溢价。这与 Part 5 的「有限参与」事实（很多家庭根本不持股）相呼应——传统解释需要很高的参与成本或风险厌恶，模糊厌恶给了一条不需要这两者的通道。</p>
+
+      <h3 class="sub">3.2 分散化不足：本土偏差 Home bias</h3>
+      <div class="box def">
+        <div class="box-title">问题与机制</div>
+        <p><b>问题</b>：外国股票能提供分散化收益，为什么投资者持有如此高的本国权益比例？</p>
+        <ul>
+          <li>投资者对外国市场可能更不信任：<b>会计信息与披露质量</b>、<b>法律制度与投资者保护</b>、<b>外国商业环境与收益率模型</b>——三者都使外国收益的「概率模型」更模糊；</li>
+          <li>multiple priors 机制：感知模糊度越高 ⇒ 最坏情形评估越不吸引人 ⇒ 对外国股票的配置越低（<b>Uppal &amp; Wang 2003</b>，《Model Misspecification and Underdiversification》，JF）；</li>
+          <li><b>重要区分</b>：<b>familiarity（熟悉感）≠ 低客观风险</b>。本公司股票（own-company stock）「感觉熟悉」，但劳动收入与投资财富都绑在同一家公司上——熟悉感并不是持有它的好理由。模糊/熟悉相关的解释要与纯粹的风险分散逻辑分开表述。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">3.3 危机放大 Financial crises</h3>
+      <div class="box key">
+        <div class="box-title">2007–2008 结构化信贷市场为例（Krishnamurthy 2010）</div>
+        <ol class="steps">
+          <li><b>危机前</b>：投资者依赖三样东西——<b>历史违约数据</b>、<b>信用评级</b>、<b>违约相关性的模型</b>；</li>
+          <li><b>意外亏损后</b>：投资者质疑的不只是「损失概率变大了」，而是「<b>我们不再知道该怎么估计这些概率</b>」——从风险问题升级为模糊问题；</li>
+          <li><b>后果</b>：撤出复杂或难以估值的资产、涌向更安全或更易估值的资产（flight to quality / liquidity）⇒ 市场流动性下降 ⇒ 进一步的价格压力——负反馈放大危机；</li>
+          <li><b>Takeaway</b>：<b>一场危机可以同时包含「风险更高」与「对风险如何度量失去把握」两层含义</b>；后者正是 ambiguity 的视角。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ S4 ============ -->
+    <section id="hyperbolic">
+      <h2 class="sec">时间偏好：Quasi-Hyperbolic Discounting（Laibson 1997） <span class="badge">Hyperbolic Discounting</span></h2>
+
+      <h3 class="sub">4.1 从指数折现到 (β, δ) 模型</h3>
+      <p>大多数模型假设「指数折现（exponential discounting）」：</p>
+      <div class="formula">
+        \[u(c_0)+\delta u(c_1)+\delta^2 u(c_2)+\cdots\]
+        <div class="fnote">贴现因子 \(\delta\) 每期恒定 ⇒ 偏好在时间上<b>一致（time-consistent）</b>：今天对「第 t 期 vs 第 t+1 期」的权衡，到了明天仍然成立。</div>
+      </div>
+      <p>但实验显示这抓不住一些被观察到的时距偏好。问两个问题：</p>
+      <ul>
+        <li>「\$100 今天 vs \$110 明天」——很多人选今天；</li>
+        <li>「\$100 在 30 天后 vs \$110 在 31 天后」——同一对差额、同一间隔，很多人改选 110。</li>
+      </ul>
+      <p>如果偏好是指数的，两题的答案应该一样（只相差一个常数平移）。「只有当收益<b>就在眼前</b>时才 impatient」正是 <b>present bias（当下偏误）</b> 的定义。</p>
+
+      <div class="formula hi">
+        \[u(c_0)+\beta\big(\delta u(c_1)+\delta^2 u(c_2)+\cdots\big),\qquad 0<\beta<1\]
+        <div class="fnote">\(\delta\) = 常规的跨期贴现；\(\beta\) = 对<b>所有未来</b>效用额外打的折扣。关键结构：\(\beta\) 只出现<b>一次</b>（在当期与「未来整体」之间），于是「今天 vs 明天」的权衡（含 \(\beta\)）和「明天 vs 后天」的权衡（不含 \(\beta\)）不一样 ⇒ <b>time inconsistency</b>。</div>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">Time inconsistency 与 naive / sophisticated</div>
+        <ul>
+          <li><b>Time inconsistency</b>：早先做的计划，到执行时不再最优——「计划 vs 行动」出现系统性裂口；</li>
+          <li><b>naive（天真型）</b>：没有意识到自己未来的 present bias，总以为「下个月一定开始存钱」⇒ 无限拖延；</li>
+          <li><b>sophisticated（老练型）</b>：预见到未来的诱惑，愿意现在就<b>限制未来的自己</b>（commitment）；</li>
+          <li>文献：Laibson (1997, QJE《Golden Eggs and Hyperbolic Discounting》)；O'Donoghue &amp; Rabin (1999, AER《Doing It Now or Later》)。</li>
+        </ul>
+      </div>
+
+      <div class="fig" data-fig="present_bias" data-cap="Present bias：30 岁制定的储蓄计划在 31 岁变得「不再划算」——成本从未来滑入当下，计划被一再推迟。"></div>
+
+      <h3 class="sub">4.2 应用一：储蓄不足与拖延 Under-saving</h3>
+      <div class="grid2">
+        <div class="box def">
+          <div class="box-title">长期规划者（30 岁）</div>
+          <p>计划<b>明年</b>起提高退休储蓄：消费的削减仍在<b>未来</b>，而收益（更宽裕的退休）被认可 ⇒ 「多存钱」在当期评估中显得值得。</p>
+        </div>
+        <div class="box warn">
+          <div class="box-title">当下偏误的执行者（31 岁）</div>
+          <p>「明年」变成了「今天」：存钱的成本变成<b>立刻削减消费</b>，度假和新消费品的诱惑就在眼前 ⇒ 再次推迟储蓄计划。</p>
+        </div>
+      </div>
+      <p><b>关键预测是「计划与行动的裂口（a gap between plans and actions）」</b>。注意：仅凭储蓄低<b>不能</b>认定 present bias——低收入、流动性约束也能导致低储蓄；必须有「计划被反复推翻」这层证据才构成对 present bias 的支持。</p>
+
+      <h3 class="sub">4.3 应用二：信用卡借贷 Buy now, pay later</h3>
+      <ul>
+        <li>情景：一笔可选消费——消费收益<b>即时到账</b>，信用卡/分期把支付推到未来；</li>
+        <li>present bias 下，未来的还款成本被额外贴现 ⇒ 购买时借贷「显得」划算 ⇒ 事后可能后悔，还款本身又被一再推迟；</li>
+        <li><b>相关的家庭金融之谜</b>：为什么一边持有退休财富，一边背着高利率信用卡债？答案：长期储蓄计划与短期诱惑可以共存；而且退休账户的<b>提取限制</b>恰恰保护了储蓄不被挪用（Laibson, Repetto &amp; Tobacman 2007）。</li>
+      </ul>
+
+      <h3 class="sub">4.4 应用三：承诺装置的需求 Demand for commitment</h3>
+      <div class="box theory">
+        <div class="box-title">一个思想实验（Ashraf, Karlan &amp; Yin 2006 的预演）</div>
+        <p>两个利率相同的储蓄账户：<b>A</b> 随时可取；<b>B</b> 在到达目标日期/目标金额前不可取。<b>谁选 B？</b></p>
+        <ul>
+          <li><b>sophisticated 的 present-biased 投资者会选 B</b>：预见到未来的自己会被诱惑，主动限制未来的消费自由 ⇒ 「更不灵活的账户反而更好」；</li>
+          <li><b>naive 投资者不选 B</b>：低估（甚至否认）自己未来的 present bias——「下个月我真的会开始存」；</li>
+          <li><b>commitment 有成本</b>：应急时无法动用资金。承诺不是越强越好，需要在「防诱惑」与「应急流动性」之间权衡——好的制度设计要同时为流动性需求与替代性解释留出空间。</li>
+        </ul>
+      </div>
+      <p>实证对应：Ashraf, Karlan &amp; Yin (2006, QJE《Tying Odysseus to the Mast》) 在菲律宾的 commitment savings product（SEED 账户）实验证明自愿承诺能提高储蓄——这正是 Part 7 规范性 BF 的微观基础；Thaler &amp; Benartzi (2004) 的 SMarT 则是把「未来的自己」绑定到加薪上的组织化承诺装置。</p>
+
+      <div class="box tip">
+        <div class="box-title">▸ 本节要点</div>
+        <p>Ambiguity：「该信哪个概率模型？」⇒ 按最坏模型打分（maxmin）⇒ 不参与、本土偏差、危机放大。Present bias：「今天的我会遵守长期计划吗？」⇒ 计划-行动裂口 ⇒ 储蓄拖延、高息借贷、承诺装置。两者共同指向规范性处方：<b>提高信息质量与透明度、设计自动储蓄与承诺机制、同时兼顾流动性需求与替代解释</b>。</p>
+      </div>
+    </section>
+
+    <!-- ============ S5 ============ -->
+    <section id="concepts">
+      <h2 class="sec">概念速查 <span class="badge">Concept Quick Reference</span></h2>
+
+      <details class="concept" data-concept="maxmin">
+        <summary class="concept-bar">
+          <span class="concept-en">Multiple Priors / Maxmin EU — Gilboa &amp; Schmeidler (1989)</span>
+          <span class="concept-cn">多先验模型：心里装着一族概率分布，按最坏情形决策</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>The agent faces a set Π of possible probability models rather than a single distribution. He evaluates each action by its worst-case expected utility and picks the action maximizing that: max_a min_π∈Π E_π[U(X(a))]. Greater ambiguity (wider Π) makes worst cases worse and choices more conservative — explaining ambiguity aversion without risk aversion.</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>决策者面对一族可能模型 Π 而非单一分布；对每个行动取所有模型中最坏的期望效用，再选最坏情形最好的行动：max_a min_π∈Π E_π[U(X(a))]。Π 越宽（越模糊），最坏情形越差、选择越保守——不靠风险厌恶也能解释模糊厌恶。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">Stock $120 up / $90 down, safe $102, linear utility: with p known at 0.5, E = 105 &gt; 102 ⇒ buy; with only p ∈ [0.3, 0.7], worst case 0.3×120 + 0.7×90 = 99 &lt; 102 ⇒ stay safe. Ambiguity alone kills the investment. <b>中文：</b>概率已知时期望 105&gt;102 买股票；只知 p∈[0.3,0.7] 时最坏情形 99&lt;102 转投安全资产——模糊本身足以阻止投资。</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="concept" data-concept="present-bias">
+        <summary class="concept-bar">
+          <span class="concept-en">Quasi-hyperbolic (β, δ) discounting — Laibson (1997)</span>
+          <span class="concept-cn">双曲折现：β 只折一次，当下与未来之间多一道折扣</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>u(c0) + β·(δu(c1) + δ²u(c2) + …) with β &lt; 1: an extra discount applied once between "now" and "all future". The now-vs-tomorrow tradeoff (contains β) differs from tomorrow-vs-day-after tradeoff (no β) ⇒ time inconsistency; plans made earlier are not followed later. Naive types underestimate future bias and procrastinate; sophisticated types demand commitment devices.</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>u(c0) + β(δu(c1)+δ²u(c2)+…)，β&lt;1：在「当下」与「所有未来」之间额外打一次折。今天 vs 明天（含 β）和明天 vs 后天（不含 β）的权衡不同 ⇒ 时间不一致；早先计划后来不执行。天真型低估未来偏误而拖延；老练型要求承诺装置。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">$100 today vs $110 tomorrow → take $100; $100 in 30 days vs $110 in 31 days → take $110. Same gap, different answer — present bias. Ashraf–Karlan–Yin (2006): commitment savings accounts raise saving; Laibson–Repetto–Tobacman (2007): retirement wealth coexists with credit card debt because withdrawal restrictions protect it. <b>中文：</b>同样的间隔、收益就在眼前时才急不可耐；SEED 承诺账户提高储蓄；退休财富与高息卡债共存因提取受限。</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ S6 ============ -->
+    <section id="exercises" data-exgroup>
+      <h2 class="sec">练习 <span class="badge">Exercises</span></h2>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Maxmin decision <span class="kbd">计算</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">An investor with $100 and linear utility chooses between a safe asset paying $102 in one year and a stock paying $120 (up) or $90 (down). (a) If the up probability is known to be p = 0.5, which asset does she pick? (b) If she only knows p ∈ [0.3, 0.7] and uses maxmin expected utility, which asset does she pick? (c) What does this show about the role of ambiguity versus risk aversion?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) \(0.5(120)+0.5(90)=105>102\) ⇒ 股票。</li>
+              <li>(b) 最坏模型 \(p=0.3\)：\(0.3(120)+0.7(90)=99<102\) ⇒ 安全资产。</li>
+              <li>(c) 效用是<b>线性</b>的（无风险厌恶），唯一变化的是「概率是否已知」——所以是<b>模糊本身</b>阻止了投资。这是股市不参与之谜的一个不需要风险厌恶的解释。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Time inconsistency and commitment <span class="kbd">概念</span> <span class="kbd">解释</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">Using the quasi-hyperbolic (β, δ) model, explain (a) why preferences are time-inconsistent; (b) why a naive present-biased saver keeps postponing retirement saving, and why "low saving" alone is not sufficient evidence of present bias; (c) why a sophisticated saver might voluntarily choose a savings account with withdrawal restrictions, and why stronger commitment is not always better.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) β 只在「当下 vs 未来」出现一次：今天看「明天 vs 后天」不含 β，与今天看「今天 vs 明天」含 β 的权衡不同 ⇒ 现在做的计划在将来不再最优。</li>
+              <li>(b) naive 型不预见到自己未来的 present bias，每年都觉得「明年再存」；低储蓄本身也可能来自低收入或流动性约束，识别 present bias 要看「计划被反复推翻」的裂口证据。</li>
+              <li>(c) sophisticated 型预见到诱惑，用 B 类账户限制未来的自己；但承诺有成本——应急时取不出钱，所以要在防诱惑与流动性之间权衡，兼顾替代解释。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Ambiguity and crises <span class="kbd">解释</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">Using the 2007–2008 structured credit episode (Krishnamurthy 2010), distinguish the "risk" channel from the "ambiguity" channel of a financial crisis, and describe the feedback loop that amplifies the crisis.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li><b>风险通道</b>：投资者仍信任模型，只是更新为「损失概率更高」——这是普通贝叶斯式风险重估。</li>
+              <li><b>模糊通道</b>：投资者质疑的是「我们不再知道该如何估计概率」——历史违约数据、评级、相关性模型整体失效，Π（可能模型集合）变得极宽。</li>
+              <li><b>反馈环</b>：撤出难估值资产 + 涌向安全资产 ⇒ 流动性枯竭 ⇒ 价格进一步承压 ⇒ 更多机构质疑模型 ⇒ 撤退加深。危机因此既是「风险上升」也是「对风险度量的不确定性上升」。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4080 Behavioral Finance · Part 10 其他偏好模型 · 内容依据 Lecture 8（Ambiguity Aversion &amp; Hyperbolic Discounting）课件整理
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

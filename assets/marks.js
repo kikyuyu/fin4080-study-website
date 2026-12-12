@@ -23,7 +23,12 @@
     part6: "Part 6 行为模型",
     part7: "Part 7 公司金融 & 规范性",
     part8: "Part 8 前景理论应用",
-    part9: "Part 9 显著性理论"
+    part9: "Part 9 显著性理论",
+    part10: "Part 10 其他偏好",
+    part11: "Part 11 信念模型",
+    part12: "Part 12 信念调查证据",
+    part13: "Part 13 无心理学模型",
+    part14: "Part 14 有限理性"
   };
   var COLORS = [
     { k: "yellow", n: "黄色", c: "#fde68a" },

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta property="og:title" content="FIN4080 行为金融学学习站"><meta property="og:description" content="CUHK-SZ FIN4080 行为金融学课程学习站：14 个 Part 的讲解、SVG 图示、自测练习与个人进度记录"><meta name="description" content="CUHK-SZ FIN4080 行为金融学课程学习站：14 个 Part 的讲解、SVG 图示、自测练习与个人进度记录"><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/7.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+<title>FIN4080 行为金融学学习站</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+/* Fallback: 若本地 MathJax 包不可用，从 jsDelivr 兜底加载。 */
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261017a"></script>
+</head>
+<body data-page="part12" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Part 12 · Lecture 9（Beliefs II–IV）</div>
+      <h1>信念的调查证据：外推预期、可预测性与五个事实</h1>
+      <p>Part 11 从<b>模型</b>角度讨论信念，本 Part 换成<b>直接测量</b>：调查数据（survey data）能直接读出投资者「脑子里期望什么」。三份课件构成一条完整证据链：<b>Greenwood &amp; Shleifer (2014)</b> 用六份调查证明「投资者预期强烈外推过去收益、且系统性地不理性」；在此基础上，<b>Extrapolation Bias &amp; the Predictability of Stock Returns</b> 把外推程度做成时变指标 <b>DOX</b>，解释「为什么只有 D/P 在高外推期才预测收益」；最后 <b>Five Facts about Beliefs and Portfolios</b> 用大规模散户调查给出信念与组合之间的五个定量事实，并勾勒「理想模型」应满足的清单。</p>
+      <div class="tags">
+        <span>Survey Expectations</span><span>Return Extrapolation</span><span>Greenwood–Shleifer 2014</span><span>DOX</span><span>Return Predictability</span><span>Five Facts</span>
+      </div>
+    </div>
+
+    <div id="mindmap-host"></div>
+
+    <!-- ============ S1 ============ -->
+    <section id="gs2014">
+      <h2 class="sec">Greenwood &amp; Shleifer (2014)：调查预期与外推 <span class="badge">Survey Expectations</span></h2>
+
+      <h3 class="sub">1.1 为什么敢用调查数据</h3>
+      <p>传统资产定价模型假设投资者认知正确或按 Bayes 更新（如 Campbell–Cochrane 1999：市场期望收益逆周期且投资者能正确预测）。要检验「投资者脑子里真实在想什么」，调查是唯一直接来源——典型问题形如「During the next year, I expect the S&amp;P 500 return will be …」。但对调查数据有两类经典质疑：</p>
+      <ul>
+        <li><b>质疑一：噪声</b>——受访者没有动机诚实作答，答案可能 meaningless；</li>
+        <li><b>质疑二：言不由衷</b>——回答强依赖提问框架与措辞（framing / language）。</li>
+      </ul>
+
+      <h3 class="sub">1.2 六个调查与两条回应</h3>
+      <div class="box def">
+        <div class="box-title">Greenwood–Shleifer 考察的六份调查（都问美国股市总体的预期）</div>
+        <ul>
+          <li><b>Gallup</b>（1996–2012，汇总个人投资者回答得到预期序列）；</li>
+          <li><b>Graham &amp; Harvey</b>（1998 年起每季 200+ 位美国公司 CFO，结果公开在网站）；</li>
+          <li><b>AAII</b>（美国个人投资者协会周度情绪调查：看涨% − 看跌%）；</li>
+          <li><b>Investors' Intelligence</b>（汇总 120+ 份投资通讯的看涨/看跌分类，差值度量预期）；</li>
+          <li><b>Shiller</b>（耶鲁 Investor Behavior Project，一年期个人投资者信心指数）；</li>
+          <li><b>Michigan</b>（密歇根大学 1946 年起的消费者调查，一年期信心指数）。</li>
+        </ul>
+      </div>
+      <ol class="steps">
+        <li><b>回应质疑一</b>：六份来源不同、样本不同、问法不同的调查预期<b>高度相关</b>——说明它们被同一底层力量驱动，不是噪声；</li>
+        <li><b>回应质疑二</b>：资金流随调查预期波动——投资者<b>言行一致</b>（钱跟着嘴走），说明受访者理解问题且回答反映真实配置意图。</li>
+      </ol>
+
+      <h3 class="sub">1.3 预期如何形成：收益外推回归</h3>
+      <div class="formula">
+        \[\mathrm{Exp}_t = a + b\,R_{t-12} + c\log(P_t/D_t) + d\,X_t + u_t\]
+        <div class="fnote">\(\mathrm{Exp}_t\) = 调查预期；\(R_{t-12}\) = 过去 12 个月市场累积原始收益；\(P/D\) = 价格-股息比（价格水平代理）；\(X\) = 股息、失业率、无风险利率等控制变量。两端变量都高度持久 ⇒ 误差正自相关 ⇒ 用 <b>Newey–West (1987)</b> 修正标准误。</div>
+      </div>
+      <ul>
+        <li><b>结果</b>：预期与<b>过去收益</b>、<b>当前价格水平</b>都显著<b>正</b>相关——过去 12 个月涨得越多，投资者越乐观；这就是调查数据里的 <b>return extrapolation</b>；</li>
+        <li><b>稳健性</b>：加入基本面代理（log 股息变化、log 盈利变化、GDP 增长、工业生产、失业率）后，\(R_{t-12}\) 与 \(\log(P_t/D_t)\) 仍吸收全部解释力——<b>不是基本面驱动，而是外推驱动</b>。</li>
+      </ul>
+      <div class="box theory">
+        <div class="box-title">外推的心理学基础</div>
+        <p>至少两个候选机制：<b>representativeness（代表性启发式）</b>——过去的趋势「显著」，被认为反映了总体收益的分布（人们误以为 salient 的过去收益会在未来延续）；<b>law of small numbers（小数定律）</b>——人们倾向从极少量数据就进行归纳。两者都是「用启发式捷径（heuristics）替代完整推断」。</p>
+      </div>
+
+      <h3 class="sub">1.4 记忆结构：近期收益的权重</h3>
+      <div class="formula">
+        \[\mathrm{Exp}_t = a + b\sum_{j=0}^{k} w_j R_{t-j},\qquad w_j = \frac{\lambda^j}{\sum_{i=0}^{k}\lambda^i}\]
+        <div class="fnote">\(w_j\) = 第 \(j\) 期前收益在预期中的权重；\(\lambda\) 是关键估计量（<b>几何衰减速度</b>）。非线性最小二乘（OLS 处理不了）+ <b>GMM</b> 估计 + Newey–West t 统计量。</div>
+      </div>
+      <div class="box key">
+        <div class="box-title">估计结果</div>
+        <ul>
+          <li>\(\lambda\) 在 <b>0.33–0.92</b> 之间，平均 <b>0.56</b>——记忆里收益衰减很快；</li>
+          <li><b>四个季度前的收益，重要性只有上季度的约 12%</b>——预期几乎由近期收益决定；</li>
+          <li>注意（课件特别说明）：<b>记忆结构至今没有统一答案</b>——开放问题包括 experience-based asset pricing 与「Depression babies」这类代际经历效应（呼应 Part 11 的 experience effects）。</li>
+        </ul>
+      </div>
+
+      <div class="fig" data-fig="gs2014" data-cap="六个调查高度相关（同一底层力量）；预期对过去 12 个月收益强正相关；记忆权重按 λ≈0.56 几何衰减——四个季度前的收益只剩约 12% 的重要性。"></div>
+
+      <h3 class="sub">1.5 调查预期理性吗？两个检验都说不</h3>
+      <ol class="steps">
+        <li><b>与模型隐含期望收益的相关性</b>：传统模型中股利收益率变化主要由期望收益变化驱动，故可用 \(\log(D_t/P_t)\)（或习惯形成模型的 <b>surplus consumption ratio</b>）做「理性期望收益」的代理；检验发现它与调查预期<b>显著负相关</b>——投资者真实乐观时，传统模型却说期望收益低（逆周期），方向相反；</li>
+        <li><b>预测回归</b>：\(R_{t+k}=a+bX_t+u_{t+k}\)。若 \(X\) 是理性期望收益的度量，理性模型要求 \(b\approx1\)；模型度量的 \(b\) 确实接近 1。但若调查预期理性，用它做 \(X\) 时 \(b\) 至少应显著为正——<b>数据强烈拒绝：b 显著为负</b>。结论：按调查度量，投资者预期总体上<b>不理性</b>——他们在对未来收益做错误预测；</li>
+        <li><b>限定语</b>：这不意味着市场上<b>所有</b>投资者都错——调查聚合的是「样本内平均」，且受访者以<b>个人投资者</b>为主。于是引出下一个问题：为这些人的需求兜底的对家是谁？</li>
+      </ol>
+
+      <h3 class="sub">1.6 谁在对家那边？Who is on the other side?</h3>
+      <div class="box key">
+        <div class="box-title">企业是承接需求波动的重要一方</div>
+        <ul>
+          <li><b>Baker &amp; Wurgler (2000)</b>：市场总体价格高时企业增发股票——经理人在利用（迎合）投资者需求；</li>
+          <li><b>Frazzini &amp; Lamont (2008)</b>：企业会响应零售共同基金的资金流入而发行股票；</li>
+          <li>企业在市场表现好的一段时间后更倾向于发股；</li>
+          <li>定量证据：Gallup 预期序列与每月 IPO 数量的<b>相关系数 0.60</b>；回归上可用预期解释 IPO 数量与总股权发行量。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ S2 ============ -->
+    <section id="dox">
+      <h2 class="sec">外推程度（DOX）与收益可预测性 <span class="badge">Extrapolation Bias &amp; Predictability</span></h2>
+
+      <h3 class="sub">2.1 问题背景</h3>
+      <p>Fama–French (1988)、Campbell–Shiller (1988)、Cochrane (1991, 2007, 2011)、Lewellen (2004) 等记录了 <b>D/P、B/M、E/P</b> 等价格比变量能预测未来市场收益。竞争解释有两类：</p>
+      <ul>
+        <li><b>理性（风险）解释</b>：预测性来自投资者要求收益的时间变化（与 Campbell–Shiller 分解相联）；</li>
+        <li><b>行为解释</b>：非理性交易者使价格<b>暂时</b>偏离基本面价值。</li>
+      </ul>
+      <p>本文聚焦<b>投资者信念</b>：检验「信念偏差的时序变化」能在多大程度上解释价格比变量与未来收益的预测关系。研究者必须回答两件事：偏差<b>存在吗</b>（已被 Greenwood–Shleifer 2014 回答：overextrapolation 存在）；偏差<b>有多大</b>——这正是本文的贡献。</p>
+
+      <h3 class="sub">2.2 DOX 的定义与度量</h3>
+      <div class="box def">
+        <div class="box-title">Degree of eXtrapolation（外推程度）</div>
+        <p>用<b>预期对过去收益的相对载荷（relative loading）</b>代理 DOX：\(b\) 越大 ⇒ 投资者越把过去收益外推到未来。高 DOX 意味着「若未来实际指数收益与过去仅弱相关（数据已证实弱相关），投资者预期就<b>过度极端</b>」。注意两点：</p>
+        <ul>
+          <li>这与<b>动量效应</b>不矛盾——动量是<b>横截面</b>现象，这里讨论的是<b>总量</b>市场；</li>
+          <li>估计：把调查预期对<b>滞后至多 60 个季度</b>的季度收益做非线性最小二乘；为得到<b>时变</b> DOX，按 <b>Pesaran &amp; Timmermann (2007)</b> 的方法把回归窗口内生选择（滚动估计）。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">2.3 主发现：可预测性是「有条件的」</h3>
+      <div class="formula">
+        \[R_{t,t+l} = (a_0 + a_1\,\mathrm{DOX}_t) + D/P\,(b_0 + b_1\,\mathrm{DOX}_t) + u_{t,t+l}\]
+        <div class="fnote">关键参数 \(b_1\)：若直觉正确（外推强时价格比才有预测力），\(b_1\) 应为正且显著。</div>
+      </div>
+      <div class="box key">
+        <div class="box-title">主结果与直觉</div>
+        <ul>
+          <li><b>只有 DOX 高时，价格比变量才预测未来收益；DOX 低时没有预测力</b>（Table 5 Panel A：\(b_1>0\) 显著）；</li>
+          <li><b>直觉</b>：DOX 高 ⇒ 投资者对近期表现过度反应，一小段好消息就过度乐观 ⇒ 非理性需求推高价格、D/P 下降（坏消息反之）；且高 DOX 时新收益迅速改写预期 ⇒ D/P 容易均值回复 ⇒ 出现 D/P 对未来收益的<b>正</b>预测；</li>
+          <li>DOX 低时，错误定价难以形成，D/P 不再是错误定价的好度量 ⇒ 预测关系不显著；</li>
+          <li><b>为何不兼容理性故事</b>：调查预期与 D/P <b>负相关</b>——若为理性时变折现率驱动，预期应与 D/P 同向变化。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">2.4 机制检验与稳健性</h3>
+      <ul>
+        <li><b>均值回复检验</b>：若条件预测由外推驱动，则高 DOX 期应更易发生均值回复；用 <b>half-life</b> 指标直接度量均值回复速度——数据支持；</li>
+        <li><b>DOX 的决定因素</b>：两种假说——①投资者池构成变化（年轻投资者经历的历史短、对近期收益加权更重；用年轻投资者占比检验：<b>支持</b>）；②近期价格变化更显著时外推更强（<b>不被强支持</b>）；</li>
+        <li><b>稳健性</b>：固定窗口重估 DOX；改用不同收益定义（资本利得、原始收益、log 收益——调查受访者报告的口径不一）结果稳健；并处理了时间序列的小样本偏误（predictor 与 predicted 同期高相关时尤其要查）。</li>
+      </ul>
+
+      <div class="fig" data-fig="dox_predict" data-cap="条件可预测性：只有高 DOX 期 D/P 才预测未来收益；高 DOX ⇒ 外推需求制造错误定价，D/P 均值回复更快。"></div>
+    </section>
+
+    <!-- ============ S3 ============ -->
+    <section id="five-facts">
+      <h2 class="sec">Five Facts about Beliefs and Portfolios <span class="badge">调查证据的五个事实</span></h2>
+
+      <h3 class="sub">3.1 数据与调查设计</h3>
+      <ul>
+        <li>样本：大型个人投资者面板（约 <b>80%</b> 零售投资者 + 约 <b>20%</b> 拥有雇主养老金账户且财富可观的个人）；</li>
+        <li>调查：2017 年 2 月至 2020 年 6 月<b>每两个月</b>一期的在线预期调查，每期问题简短以鼓励参与；</li>
+        <li>三轮邀请（首期 40,000 人，可任意退出且退出后不再联系；第二期追加 25,000；3–5 期每期 13,000 新样本，此后继续滚动）；</li>
+        <li>三大主题：预期<b>股市收益</b>、<b>GDP 增长</b>、<b>债券收益</b>。</li>
+      </ul>
+      <p>调查数据的经典批判（样本小且不具代表性、度量误差、言行不一）在这里被设计消解：大样本、真实持仓联动、短问卷。</p>
+
+      <h3 class="sub">3.2 五个事实</h3>
+      <div class="box def">
+        <div class="box-title">Fact 1：信念反映到组合配置里，但幅度太小</div>
+        <p>回归 \(\mathrm{EquityShare}_{i,t} = \alpha + \beta\,E_i[R_{1y,t}] + \gamma X_{i,t} + \phi_t + \varepsilon_{i,t}\)（Tobit 处理截断）。结果：<b>预期一年期收益每高 1 个百分点，股票配置仅高 0.7 个百分点</b>。对照无摩擦 Merton (1969)：\(\mathrm{EquityShare} = \frac{1}{\gamma}\frac{E[R]-R_f}{\mathrm{var}_i[R]}\)，取 \(\gamma=10\)、\(\sigma=20\%\) ⇒ 系数应为 <b>2.5</b>——实证敏感度<b>小了一个数量级</b>，且不是度量误差的衰减偏误所致。敏感度随<b>财富、税优账户、交易频率、信心</b>上升而上升。</p>
+      </div>
+      <div class="box def">
+        <div class="box-title">Fact 2：信念变化不预测「何时交易」（广延边际），但影响「交易的方向与幅度」（集约边际）</div>
+        <p>预期变了，投资者不一定行动；<b>但一旦交易</b>，信念同时决定方向与数量。这是信念 → 组合传导机制的关键约束：很多代表性代理人模型的校准会因此「说过头」。</p>
+      </div>
+      <div class="box def">
+        <div class="box-title">Fact 3：信念存在巨大且持久的个人异质性</div>
+        <p>有人持续乐观、有人持续悲观，分歧巨大且持久；<b>个人层面差异解释信念面板变异的 40%–60%</b>；性别、年龄、财富等可观测特征只能解释很小一部分——异质性不是人口学可以简单解释的。</p>
+      </div>
+      <div class="box def">
+        <div class="box-title">Fact 4：预期现金流增长与预期收益率正相关</div>
+        <p>同一投资者内部、不同投资者之间都成立。含义：触及 Campbell–Shiller 分解与均衡资产定价模型的假设（理性框架下两者应负相关——价格由现金流与贴现率共同决定）。</p>
+      </div>
+      <div class="box def">
+        <div class="box-title">Fact 5：预期收益率与主观灾难概率负相关</div>
+        <p>同样在内（个人内）外（截面）都成立。含义：直接约束「罕见灾难（rare disaster）」模型——灾难风险溢价的故事要被主观信念数据检验。</p>
+      </div>
+
+      <h3 class="sub">3.3 由五个事实反推的「理想模型」清单</h3>
+      <div class="box theory">
+        <div class="box-title">An Ideal Model</div>
+        <ol class="steps">
+          <li>预期收益与现金流两方面都存在<b>巨大且高度持久</b>的异质信念；</li>
+          <li>两类信念<b>正相关</b>（同时乐观/悲观）；</li>
+          <li>交易<b>不频繁</b>，且各代理人的交易概率<b>不同</b>（外生给定）；</li>
+          <li>允许「<b>agree to disagree</b>」——存在基于分歧的真实交易。</li>
+        </ol>
+        <p><b>总结论</b>：信念与交易的连接<b>远弱于</b>既有模型的假设；这类模型能否定量匹配资产价格，是下一个开放问题。</p>
+      </div>
+
+      <div class="fig" data-fig="five_facts" data-cap="五事实：β=0.7 vs Merton 隐含 2.5；广延边际不响应、集约边际响应；40–60% 面板变异来自个人效应；现金流预期与收益预期正相关；收益预期与灾难概率负相关。"></div>
+    </section>
+
+    <!-- ============ S4 ============ -->
+    <section id="concepts">
+      <h2 class="sec">概念速查 <span class="badge">Concept Quick Reference</span></h2>
+
+      <details class="concept" data-concept="gs2014">
+        <summary class="concept-bar">
+          <span class="concept-en">Return extrapolation in surveys — Greenwood &amp; Shleifer (2014)</span>
+          <span class="concept-cn">调查预期外推：六份调查一致、记忆几何衰减</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>Six U.S. surveys of aggregate-market expectations are highly correlated and match actual fund flows (responses to the "noise" and "framing" critiques). Expectations load positively on past 12-month returns and the P/D ratio, surviving fundamentals controls — return extrapolation. Memory weights decay geometrically with λ̄ ≈ 0.56 (range 0.33–0.92); returns four quarters back carry only ~12% of last quarter's weight. Survey expectations correlate negatively with model-implied expected returns and negatively forecast future returns (b &lt; 0) — they are largely irrational.</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>六份美国市场调查高度相关且与资金流一致（回应噪声与框架质疑）。预期对过去 12 个月收益和 P/D 正相关，控制基本面仍稳健——收益外推。记忆权重几何衰减，λ̄≈0.56（0.33–0.92），四个季度前的收益权重仅约 12%。调查预期与模型隐含期望收益负相关、对未来收益的回归系数显著为负——总体不理性。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">Gallup expectations vs monthly IPO count: correlation 0.60 — firms accommodate exuberant demand by issuing equity (Baker–Wurgler 2000; Frazzini–Lamont 2008). <b>中文：</b>Gallup 预期与月度 IPO 数相关 0.60——企业在投资者亢奋时发股承接需求。</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="concept" data-concept="dox-concept">
+        <summary class="concept-bar">
+          <span class="concept-en">DOX — degree of extrapolation and conditional predictability</span>
+          <span class="concept-cn">外推程度：只有高外推期，价格比才有预测力</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>DOX = the relative loading of survey expectations on past returns (rolling estimation with endogenous window selection à la Pesaran–Timmermann 2007). Main finding: price-scaled variables (D/P) predict future returns only in high-DOX episodes; in low-DOX episodes there is no predictability. High DOX ⇒ extrapolative demand pushes prices off fundamentals and mean-reverts faster. Also documented: mean reversion is faster in high-DOX periods (half-life test), and DOX co-moves with the fraction of young investors (whose lifetime return history is short).</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>DOX = 预期对过去收益的相对载荷（滚动窗口、窗口内生选择）。主发现：只有高 DOX 期 D/P 才预测收益；高 DOX ⇒ 外推需求制造错误定价且均值回复更快。机制：高 DOX 期半衰期更短；年轻投资者占比越高 DOX 越高（经历历史短、近期加权重）。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">Key regression: R = (a0 + a1·DOX) + D/P·(b0 + b1·DOX); b1 &gt; 0 significant. Consistent with mispricing, survey expectations are negatively correlated with D/P — opposite of the rational time-varying-discount-rate story. <b>中文：</b>交互项 b1&gt;0 显著；且调查预期与 D/P 负相关，直接排除「理性时变折现率」解释。</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="concept" data-concept="five-facts-concept">
+        <summary class="concept-bar">
+          <span class="concept-en">Five Facts — beliefs pass through to portfolios weakly</span>
+          <span class="concept-cn">五事实：信念传导到组合，但弱一个数量级</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>From a large retail-investor panel with bimonthly surveys (2017–2020): (1) a 1pp higher expected 1-year return raises equity share by only 0.7pp — an order of magnitude below the frictionless Merton benchmark of 2.5 (γ=10, σ=20%); (2) belief changes do not predict whether people trade (extensive margin) but steer direction and size conditional on trading (intensive margin); (3) beliefs show large, persistent individual heterogeneity (40–60% of panel variation) unexplained by demographics; (4) expected cash-flow growth and expected returns are positively related; (5) expected returns and subjective disaster probability are negatively related.</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>大型散户面板 + 双月调查（2017–2020）：(1) 预期收益高 1pp 仅多配 0.7pp 股票，比 Merton 隐含 2.5 小一个数量级；(2) 信念变化不预测是否交易，但条件于交易影响方向与幅度；(3) 信念个人异质性巨大且持久（占面板变异 40–60%），人口学解释不了；(4) 现金流增长预期与收益预期正相关；(5) 收益预期与灾难概率预期负相关。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">The implied ideal model: large persistent heterogeneity in both beliefs (positively correlated), infrequent trading with agent-specific trading probabilities, and "agreeing to disagree" that sustains trade. <b>中文：</b>理想模型 = 两类信念高度异质且正相关 + 不频繁交易 + 允许分歧交易——定量匹配资产价格仍是开放问题。</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ S5 ============ -->
+    <section id="exercises" data-exgroup>
+      <h2 class="sec">练习 <span class="badge">Exercises</span></h2>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Survey validity and extrapolation <span class="kbd">解释</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">State the two standard critiques of survey data and how Greenwood–Shleifer (2014) respond to each. Then write the extrapolation regression, explain why Newey–West standard errors are needed, and interpret the finding that fundamentals controls add nothing once R(t−12) and log(P/D) are included.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li><b>批判与回应</b>：①噪声——六份调查高度相关，被同一底层力量驱动；②言不由衷——资金流随预期波动，言行一致。</li>
+              <li><b>回归</b>：Exp_t = a + b·R_{t−12} + c·log(P/D) + d·X + u；左右两端都高度持久 ⇒ u 正自相关 ⇒ Newey–West。</li>
+              <li><b>解释</b>：股息、盈利、GDP、失业等基本面代理<b>没有</b>额外解释力——预期不是对基本面的反应，而是对过去收益与价格水平的外推；这为「信念偏差驱动」而非「理性时变折现率驱动」提供证据。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Conditional predictability <span class="kbd">解释</span> <span class="kbd">机制</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">Explain the DOX-based account of why D/P predicts aggregate returns only in some periods: (a) what is DOX; (b) state the key regression and the sign of the key coefficient; (c) give the intuition linking DOX, mispricing and mean reversion; (d) why does the negative correlation between survey expectations and D/P reject the rational story?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) DOX = 预期对过去收益的相对载荷，滚动估计（窗口内生选择）。</li>
+              <li>(b) R = (a0 + a1·DOX) + D/P·(b0 + b1·DOX)；关键系数 b1 &gt; 0 显著。</li>
+              <li>(c) 高 DOX ⇒ 一小段好消息就过度乐观 ⇒ 需求推高价格、D/P 走低；新收益迅速改写预期 ⇒ D/P 快速均值回复 ⇒ D/P 正向预测收益。低 DOX ⇒ 错误定价难形成 ⇒ 无预测力。</li>
+              <li>(d) 理性时变折现率要求预期与 D/P <b>同向</b>（贴现率低时价格高、预期收益低）；实证是<b>负相关</b>——方向就错了，故拒绝理性解释。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Five Facts pass-through <span class="kbd">计算</span> <span class="kbd">解释</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">(a) In the frictionless Merton model, EquityShare = (1/γ)·(E[R]−Rf)/var(R). With γ = 10 and σ = 20%, what is the pass-through coefficient of expected returns into equity share, and how does it compare with the 0.7pp estimate from the survey data? (b) Why do Fact 2 (extensive vs intensive margin) and Fact 3 (persistent heterogeneity) jointly discipline the calibration of representative-agent models?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) var = 0.2² = 0.04 ⇒ 系数 = (1/10)/0.04 = <b>2.5</b>；实证只有 0.7——<b>小一个数量级</b>，不是测量误差能解释的。</li>
+              <li>(b) Fact 2：信念变化不触发交易 ⇒ 任何「预期变 ⇒ 组合立刻变」的代表性代理人校准都说过头；Fact 3：巨大且持久的个人异质性 ⇒ 「一个代理人一种信念」的结构从根本上错了——必须允许异质且同意分歧（agree to disagree），且交易概率因人而异、交易不频繁。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4080 Behavioral Finance · Part 12 信念的调查证据 · 内容依据 Lecture 9 Part II–IV（Survey Expectations, DOX, Five Facts）课件整理
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

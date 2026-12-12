@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta property="og:title" content="FIN4080 行为金融学学习站"><meta property="og:description" content="CUHK-SZ FIN4080 行为金融学课程学习站：14 个 Part 的讲解、SVG 图示、自测练习与个人进度记录"><meta name="description" content="CUHK-SZ FIN4080 行为金融学课程学习站：14 个 Part 的讲解、SVG 图示、自测练习与个人进度记录"><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/7.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+<title>FIN4080 行为金融学学习站</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+/* Fallback: 若本地 MathJax 包不可用，从 jsDelivr 兜底加载。 */
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261017a"></script>
+</head>
+<body data-page="part11" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Part 11 · Lecture 9（Beliefs I）</div>
+      <h1>信念模型：异质信念、过度自信、外推与感受</h1>
+      <p>关于投资者信念的假设有四级阶梯：<b>rational expectations（理性预期）</b>→ <b>rational learning（理性学习）</b>→ <b>heterogeneous beliefs（异质信念，平均无偏）</b>→ <b>systematic belief biases（系统性信念偏差）</b>。本 Part 专攻后两级。核心脉络：单纯的异质信念只产生<b>交易量</b>；一旦叠加<b>卖空约束（short-sale constraints, SSC）</b>，异质信念就会产生<b>高估</b>（Miller 1977、Harrison–Kreps 1978、Scheinkman–Xiong 2003）；而<b>过度自信 + self-attribution</b>（DHS 1998）同时解释动量与反转；<b>over-extrapolation</b> 是应用最广的信念偏差。最后两节是课件里容易被忽略的两块：<b>experience effects</b> 与 <b>感受对判断的影响（affective / cognitive feelings）</b>。</p>
+      <div class="tags">
+        <span>Heterogeneous Beliefs</span><span>Short-Sale Constraints</span><span>Overconfidence</span><span>Self-Attribution</span><span>Over-Extrapolation</span><span>Experience Effects</span>
+      </div>
+    </div>
+
+    <div id="mindmap-host"></div>
+
+    <!-- ============ S1 ============ -->
+    <section id="overview">
+      <h2 class="sec">导览：RE vs DOO——异质信念的两种生成方式 <span class="badge">Chapter Overview</span></h2>
+      <div class="box def">
+        <div class="box-title">异质信念从哪里来</div>
+        <p>异质信念（heterogeneous beliefs）既可以在<b>理性预期（RE）模型</b>中内生产生——投资者<b>从价格中推断他人的信念</b>并据此更新自己的信念；也可以在<b>各执己见（difference-of-opinion, DOO）模型</b>中产生——投资者<b>不</b>通过这种渠道更新信念，各有各的看法却照做交易。</p>
+        <p><b>DOO 模型的认知基础是过度自信（overconfidence）</b>：正因为每个投资者都（过度）相信自己的信号，才不愿意向别人让步——「我认为你错、你认为我错，我们都照做」。本 Part 研究的就是<b>基于过度自信的 DOO 模型</b>。</p>
+      </div>
+    </section>
+
+    <!-- ============ S2 ============ -->
+    <section id="hb-no-ssc">
+      <h2 class="sec">异质信念（无卖空约束）：只产生交易量 <span class="badge">Heterogeneous Beliefs, no SSC</span></h2>
+      <div class="box key">
+        <div class="box-title">核心结论</div>
+        <p><b>单独的、无约束的异质信念没有有趣的定价效应</b>——多空双方都能自由表达观点，价格仍反映「平均信念」且平均信念无偏。但它能解释金融市场上一个显眼的现象：<b>极高的交易量</b>。直觉预测：<b>越过度自信的人交易越多</b>。</p>
+      </div>
+      <h3 class="sub">2.1 实证证据三件套</h3>
+      <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>研究</th><th>数据</th><th>发现</th></tr></thead>
+          <tbody>
+            <tr><td><b>Grinblatt &amp; Keloharju (2009)</b></td><td>芬兰数据</td><td>更过度自信的人交易更多。过度自信的度量很巧：<b>自报信心 − 按能力测试表现应得的信心</b>（即「自负超出实际水平」的部分）</td></tr>
+            <tr><td><b>Glaser &amp; Weber (2007)</b></td><td>德国在线券商</td><td>区分过度自信的两种：<b>overplacement（高估自己相对排名）</b>与 <b>overprecision（高估自己判断的精确度）</b>，分别度量并检验</td></tr>
+            <tr><td><b>Barber &amp; Odean (2001)</b></td><td>Odean 券商数据</td><td>男性比女性更过度自信 ⇒ 男性<b>交易更多、收益更差</b>——用性别作为过度自信的代理变量（Boys will be boys）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ S3 ============ -->
+    <section id="hb-ssc">
+      <h2 class="sec">异质信念 + 卖空约束 ⇒ 高估 <span class="badge">Heterogeneous Beliefs with SSC</span></h2>
+
+      <h3 class="sub">3.1 静态论证（Miller, 1977）</h3>
+      <p>资产存在异质信念时：<b>乐观者买入，悲观者因卖空约束只能离场</b>（无法做空）。结果价格由乐观者一侧决定 ⇒ <b>异质信念 ⇒ 系统性高估（overpricing）</b>。分歧越大，被排除的悲观观点越多，高估越严重。</p>
+
+      <h3 class="sub">3.2 动态论证（Harrison &amp; Kreps, 1978）</h3>
+      <p>在异质信念下，你愿意为资产支付<b>超过今天基本面价值</b>的价格，因为新信息公布后，你<b>有机会把资产卖给更乐观的人</b>（resale option）。「转售期权」价值本身就推高价格——这是对泡沫的一种早期形式化。</p>
+
+      <h3 class="sub">3.3 Scheinkman &amp; Xiong (2003)：过度自信驱动的完整模型</h3>
+      <div class="box theory">
+        <div class="box-title">模型构造与预测</div>
+        <ul>
+          <li>在 Harrison–Kreps 思想上加入<b>异质信念的明确来源：过度自信</b>；</li>
+          <li><b>主预测</b>：\(\text{价格} = \text{基本面价值} + \text{转售价值（resale value）}\)——即 <b>高估、高成交量、高波动</b>三者联动，外生参数变化时三者同向变动；</li>
+          <li><b>交易成本的角色</b>：泡沫在交易成本 \(c=0\) 时最大；\(c\) 上升时<b>成交量快速下降</b>，价格下降较慢；</li>
+          <li>为什么兴奋：这类模型不仅解释高估，还顺带解释了另一个重要事实——<b>高估值与高成交量同时出现（the coincidence of high valuations and heavy trading）</b>。</li>
+        </ul>
+      </div>
+
+      <div class="fig" data-fig="hb_ssc" data-cap="异质信念 + 卖空约束：悲观者被挡在门外（Miller 1977），乐观者加上转售期权（Harrison–Kreps 1978）⇒ 价格 = 基本面 + 转售价值（Scheinkman–Xiong 2003）。"></div>
+
+      <h3 class="sub">3.4 两个相关实证</h3>
+      <ul>
+        <li><b>成交量来自「观点的变动」而非分歧本身</b>（Hong &amp; Stein 2007）：增长股的成交量大于价值股——为什么？交易不是由「分歧水平」驱动，而是由「乐观者观点的频繁修正」驱动；增长股 ⇔ 高分歧 ⇔ 乐观者频繁改观点 ⇔ 高换手；</li>
+        <li><b>分歧度 ⇒ 高估</b>（Diether, Malloy &amp; Scherbina 2003）：用<b>分析师预测的分歧度（dispersion）</b>度量分歧，验证「分歧越大的资产越被高估」——异质信念 + SSC 模型的横截面证据。</li>
+      </ul>
+    </section>
+
+    <!-- ============ S4 ============ -->
+    <section id="overconfidence">
+      <h2 class="sec">过度自信：DHS (1998) 的统一框架 <span class="badge">Daniel, Hirshleifer &amp; Subrahmanyam 1998</span></h2>
+      <div class="box def">
+        <div class="box-title">两个心理假设</div>
+        <ul>
+          <li>风险中性的代表性代理人对<b>自己收集的私人信息过度自信</b>；</li>
+          <li><b>Self-attribution bias（自我归因偏差）</b>：公开信息<b>证实</b>私人信号时，信心进一步膨胀；公开信息<b>证伪</b>私人信号时，几乎不损失信心——「赢归自己、输归运气」。</li>
+        </ul>
+      </div>
+      <ol class="steps">
+        <li><b>初始对公开新闻反应不足（underreaction）⇒ 动量</b>：已有正面私人信号的过度自信投资者，认为公开新闻<b>没有自己的信号有信息量</b>，压低了公开信息的权重 ⇒ 价格缓慢调整 ⇒ 短期收益正自相关（continuation）；</li>
+        <li><b>随后对新闻系列反应过度（overreaction）⇒ 长期反转 / 价值溢价</b>：一连串的公开好消息经由 self-attribution 持续放大自信，投资者<b>对信号本身过度反应</b> ⇒ 价格越推越偏离基本面 ⇒ 长期反转（Barberis–Thaler 框架下 Part 6 的 DHS 即此模型）。</li>
+      </ol>
+      <div class="box key">
+        <div class="box-title">关键贡献</div>
+        <p>把<b>看似矛盾的两个现象——反应不足（动量）与反应过度（长期反转/价值溢价）——统一在同一个心理框架之下</b>：同一股过度自信，随时间先压低公开信息权重、后经自我归因放大私人信号权重。与 Part 6 的 BSV（保守性 + 代表性，单一信号流）对比：DHS 靠的是「私人 vs 公开」两类信息的权重扭曲 + 自信心的内生演化。</p>
+      </div>
+    </section>
+
+    <!-- ============ S5 ============ -->
+    <section id="extrapolation">
+      <h2 class="sec">外推 Over-extrapolation <span class="badge">Belief Biases</span></h2>
+      <div class="box def">
+        <div class="box-title">定义与地位</div>
+        <p><b>对基本面或收益率历史序列的外推（over-extrapolation）</b>是行为金融中<b>最重要、应用最广的思想之一</b>。两个开放问题：外推的<b>心理来源</b>（代表性 / 小数定律 belief in the law of small numbers 是主要候选）；外推的对象是<b>基本面还是收益率本身</b>（两者含义不同）。</p>
+      </div>
+      <h3 class="sub">5.1 外推的三个对象与代表文献</h3>
+      <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>外推对象</th><th>代表文献</th></tr></thead>
+          <tbody>
+            <tr><td><b>基本面 cash flows</b></td><td>Barberis–Shleifer–Vishny (1998)；Fuster–Hebert–Laibson (2011)；Choi &amp; Mertens (2013)；Yu &amp; Hirshleifer (2013)；Alti &amp; Tetlock (2014)；Bordalo–Gennaioli–Shleifer (2016)</td></tr>
+            <tr><td><b>收益率 returns</b></td><td>Cutler–Poterba–Summers (1990)；De Long et al. (1990)；Rabin (2002)；Barberis &amp; Shleifer (2003)；Rabin &amp; Vayanos (2010)；Barberis–Greenwood–Jin–Shleifer (2015, 2016)；Glaeser &amp; Nathanson (2015)；Jin &amp; Sui (2021)</td></tr>
+            <tr><td><b>违约 defaults</b></td><td>Greenwood–Hanson–Jin (2016)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub">5.2 应用清单（解释题素材）</h3>
+      <ul>
+        <li>总量资产的<b>过度波动与可预测性</b>（如股市整体）；</li>
+        <li>横截面的<b>价值溢价与长期反转</b>；</li>
+        <li>（较不稳健）横截面<b>动量</b>；</li>
+        <li>个人投资者<b>追逐过去业绩好的股票与基金</b>；</li>
+        <li><b>主动管理的流行</b>尽管平均业绩平庸；</li>
+        <li><b>资产泡沫</b>的形成。</li>
+      </ul>
+      <h3 class="sub">5.3 例：Jin (2015)——外推者 + 崩溃模型</h3>
+      <ol class="steps">
+        <li>设定：「extrapolators（外推者）」与「long-term investors（长期投资者）」交易无风险资产与风险资产；风险资产基本面会偶发<b>崩溃（crash）</b>，崩溃概率<b>恒定</b>；</li>
+        <li>外推者却认为崩溃概率随时间变化（<b>regime-switching</b> 过程），并用过去数据估计它；</li>
+        <li><b>长期平静期后</b>：外推者<b>低估崩溃概率</b> ⇒ 在风险资产上<b>过度加杠杆</b>；</li>
+        <li><b>崩溃发生时</b>：价格下跌被杠杆放大（外推者被迫 delever）⇒ 下跌更深；随后更新信念；</li>
+        <li><b>微观基础</b>：这一信念假设可用 <b>representativeness / 小数定律</b> 或 <b>availability heuristic（可得性启发式）</b> 奠基——平静越久，「崩溃」越不在脑中可得。</li>
+      </ol>
+    </section>
+
+    <!-- ============ S6 ============ -->
+    <section id="experience">
+      <h2 class="sec">经验效应 Experience Effects <span class="badge">Lifetime Return Experiences</span></h2>
+      <div class="box def">
+        <div class="box-title">核心发现（Malmendier &amp; Nagel 2011）</div>
+        <p>形成信念时<b>应当</b>利用所有可得信息；但越来越多的证据表明，人们对自己<b>亲身经历过的数据过度加权</b>。一个家庭是否参与股市（债市）、投入多少，与其一生中<b>经历过的股市（债市）收益</b>系统相关——经历过大萧条的「Depression babies」长期更厌恶股票。注意：该效应可能同时含有<b>信念成分</b>与<b>偏好成分</b>，其确切驱动至今没有统一答案（Part 12 还会遇到这个开放问题）。</p>
+      </div>
+    </section>
+
+    <!-- ============ S7 ============ -->
+    <section id="feelings">
+      <h2 class="sec">感受与判断：Affective 与 Cognitive Feelings <span class="badge">Feelings in Beliefs</span></h2>
+
+      <h3 class="sub">7.1 Affective feelings：情绪的外生冲击改变判断</h3>
+      <p>由外生刺激改善的情绪，会导致对<b>不相关</b>结果更乐观的判断（Johnson &amp; Tversky 1983）。三个金融实证：</p>
+      <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>情绪来源</th><th>研究</th><th>发现</th></tr></thead>
+          <tbody>
+            <tr><td><b>Soccer 足球</b></td><td>Edmans, Garcia &amp; Norli (2006)</td><td>国家队输掉世界杯比赛后，次日本国股市下跌</td></tr>
+            <tr><td><b>Sun 阳光</b></td><td>Hirshleifer &amp; Shumway (2003)</td><td>股市在晴天收益率更高</td></tr>
+            <tr><td><b>SAD 季节性情绪障碍</b></td><td>Kamstra, Kramer &amp; Levi (2003)</td><td>日照时间变短诱发抑郁型情绪低落 ⇒ 更风险厌恶；预测市场应随冬至临近走弱，10 国数据支持</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">7.2 Cognitive feelings：加工流畅性抬升好感</h3>
+      <div class="box key">
+        <div class="box-title">ease of processing 假说</div>
+        <p>接触到信息时的<b>加工流畅感（feeling of ease）</b>会让人们对内容本身给出超出其应有水平的正面判断。特例：<b>mere exposure（单纯曝光）</b>——仅仅反复见到某物就会更喜欢它。这为三类「熟悉的持仓」提供了自然的解释通道：</p>
+        <ul>
+          <li><b>home bias</b>（本国股票更熟悉）；</li>
+          <li><b>local bias</b>（本地公司更熟悉）；</li>
+          <li><b>own-company stock</b>（本公司股票最熟悉）。</li>
+        </ul>
+      </div>
+      <ul>
+        <li><b>地区层面的定价效应</b>（Hong &amp; Stein 2008）： aggregate book-to-income 比率高的地区，股票估值更低——信息处理难度的宏观映射；</li>
+        <li><b>名字好念 ⇒ 上市初期收益更高</b>（Alter &amp; Oppenheimer 2006；另见 Green &amp; Jame 2010）：IPO 后数周内，公司名称<b>发音越顺口</b>，收益越高——流畅性直接影响定价的一个「干净」证据。</li>
+      </ul>
+      <div class="box note">
+        <div class="box-title">与 Part 10 的衔接</div>
+        <p>home/local/own-company 的<b>熟悉度解释</b>（本 Part，cognitive feelings）与 <b>模糊解释</b>（Part 10，对外国模型不信任）是两条互补通道：前者是「好感/流畅性」，后者是「最坏情形评估更差」。答题时注意区分，也可以并列表述。</p>
+      </div>
+    </section>
+
+    <!-- ============ S8 ============ -->
+    <section id="concepts">
+      <h2 class="sec">概念速查 <span class="badge">Concept Quick Reference</span></h2>
+
+      <details class="concept" data-concept="ssc">
+        <summary class="concept-bar">
+          <span class="concept-en">Heterogeneous beliefs + short-sale constraints — Miller 1977, Harrison–Kreps 1978, Scheinkman–Xiong 2003</span>
+          <span class="concept-cn">异质信念 + 卖空约束：悲观者离场、乐观者定价，转售期权推高价格</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>Without short-sale constraints, disagreement alone only raises volume (Odean 1998). With SSC, pessimists exit and optimists price the asset (Miller 1977); because you may resell to an even more optimistic trader later, you pay more than fundamental value today (Harrison–Kreps 1978). Scheinkman–Xiong (2003) micro-found the disagreement with overconfidence: price = fundamental + resale option, predicting overpricing, high volume and high volatility that comove; the bubble is largest when trading cost c = 0.</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>无卖空约束时分歧只推高交易量（Odean 1998）。有 SSC 时悲观者离场、乐观者定价（Miller 1977）；因未来可转售给更乐观者，今天愿付超过基本面的价格（Harrison–Kreps 1978）。Scheinkman–Xiong (2003) 用过度自信奠基分歧：价格 = 基本面 + 转售期权，预测高估、高量、高波动三者联动；交易成本 c=0 时泡沫最大。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">Diether–Malloy–Scherbina (2003): stocks with high analyst-forecast dispersion (more disagreement) are more overpriced — cross-sectional confirmation. <b>中文：</b>分析师预测分歧度高的股票被高估得更厉害——异质信念+SSC 的横截面证据。</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="concept" data-concept="dhs1998">
+        <summary class="concept-bar">
+          <span class="concept-en">DHS 1998 — overconfidence + self-attribution unifies momentum and reversal</span>
+          <span class="concept-cn">过度自信 + 自我归因：反应不足造动量，反应过度造反转</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>A risk-neutral representative agent overweights his private signal relative to public news (initial underreaction ⇒ momentum); as public news keeps confirming the signal, self-attribution inflates his confidence further and he overreacts to the signals themselves (subsequent overreaction ⇒ long-run reversals / value premium). One psychological framework unifies two seemingly contradictory phenomena.</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>风险中性代理人高估私人信号、低估公开信息（初始反应不足 ⇒ 动量）；公开信息反复证实信号后，自我归因令自信膨胀，对信号本身过度反应（随后反应过度 ⇒ 长期反转/价值溢价）。一个心理框架统一了两个看似矛盾的现象。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">Sequence: private positive signal → public good news discounted → price drifts up (momentum) → repeated confirmation → confidence spirals → price overshoots → long-run reversal. <b>中文：</b>私人看多 + 公开利好被打折 → 价格缓涨（动量）→ 反复证实 → 自信螺旋 → 超调 → 长期反转。</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="concept" data-concept="overextrapolation">
+        <summary class="concept-bar">
+          <span class="concept-en">Over-extrapolation — extending past trends into the future</span>
+          <span class="concept-cn">外推偏差：把过去的趋势/收益外推到未来</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>One of the most important and widely-applied ideas in behavioral finance; its psychological source is an open question (representativeness / law of small numbers is a leading candidate). Applies to extrapolating fundamentals (BSV 1998…), returns (CPS 1990, BGJS 2015/2016…), and defaults (GHJ 2016). Applications: excess volatility and predictability, value premium and long-term reversals, chasing past performance, popularity of active management, bubble formation.</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>行为金融中应用最广的思想之一；心理来源尚无定论（代表性/小数定律是主要候选）。可分为对基本面、收益率、违约率的外推。应用：过度波动与可预测性、价值溢价与长期反转、追逐业绩、主动管理流行、泡沫形成。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">Jin (2015): extrapolators think crash probability varies over time and estimate it from past data; after long quiet periods they under-estimate it, take excessive leverage, and crashes become larger when they delever. Micro-founded by representativeness/LSN or availability. <b>中文：</b>外推者用历史数据估计时变的崩溃概率，长期平静后低估风险、过度加杠杆，崩溃时被迫去杠杆、跌幅放大。</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="concept" data-concept="feelings">
+        <summary class="concept-bar">
+          <span class="concept-en">Affective vs cognitive feelings — mood and fluency move prices</span>
+          <span class="concept-cn">情绪与流畅性：无关情绪与好念的名字都能影响定价</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>Affective: exogenous mood improves judgments about unrelated outcomes (soccer losses → next-day market falls, Edmans–Garcia–Norli 2006; sunny days → higher returns, Hirshleifer–Shumway 2003; SAD → risk aversion, Kamstra–Kramer–Levi 2003). Cognitive: feelings of ease in processing content inflate liking beyond content — mere exposure explains home/local/own-company bias; pronounceable firm names earn higher post-IPO returns (Alter–Oppenheimer 2006).</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>情绪通道：外生情绪改善对无关结果更乐观（输球次日市场跌、晴天收益高、SAD 致风险厌恶）。认知通道：加工流畅感抬升好感——单纯曝光解释本土/本地/本公司偏差；名字好念的公司 IPO 后收益更高（Alter–Oppenheimer 2006）。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">Kamstra–Kramer–Levi (2003): as daylight hours shrink toward the winter solstice, markets should trend down — supported in 10 countries. <b>中文：</b>日照变短 → 情绪低落 → 风险厌恶上升 ⇒ 冬至前市场走弱，10 国证据支持。</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ S9 ============ -->
+    <section id="exercises" data-exgroup>
+      <h2 class="sec">练习 <span class="badge">Exercises</span></h2>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> HB + SSC logic chain <span class="kbd">解释</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">Explain the three-step argument from heterogeneous beliefs to overpricing when short-sale constraints bind (Miller 1977 → Harrison–Kreps 1978 → Scheinkman–Xiong 2003), and state the additional stylized fact the last model explains beyond overpricing.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li><b>Miller 1977（静态）</b>：异质信念 + SSC ⇒ 悲观者无法做空只能离场，乐观者定价 ⇒ 系统性高估；分歧越大高估越多。</li>
+              <li><b>Harrison–Kreps 1978（动态）</b>：因为未来可能把资产转售给更乐观的人，今天的转售期权（resale option）本身就值得付钱 ⇒ 价格超过当期基本面。</li>
+              <li><b>Scheinkman–Xiong 2003</b>：用过度自信奠基异质信念，得 价格 = 基本面 + 转售价值；c=0 时泡沫最大，c 上升量先跌价后跌。</li>
+              <li><b>额外事实</b>：高估值与高成交量同时出现（the coincidence of high valuations and heavy trading）——只有这「两连」被同时解释，模型才算过了说服力这一关。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Underreaction vs overreaction in DHS <span class="kbd">解释</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">In the DHS (1998) framework, explain (a) why there is initial underreaction to public news, (b) why overreaction follows, and (c) why this "unifies" momentum and long-term reversals rather than treating them as separate anomalies.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) 过度自信使投资者把公开新闻的权重压到私人信号之下 ⇒ 价格对公开信息缓慢调整 ⇒ 短期正自相关。</li>
+              <li>(b) self-attribution：公开信息与私人信号一致时自信膨胀 ⇒ 对信号本身过度反应 ⇒ 价格超调、长期反转。</li>
+              <li>(c) 动量（反应不足）与反转（反应过度）来自<b>同一种过度自信的两种时间形态</b>，并由 self-attribution 串成一条动态链——不是两个各配一个偏差的拼装解释。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Feelings as a pricing channel <span class="kbd">解释</span> <span class="kbd">证据</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">Distinguish affective from cognitive feelings and give one market-level evidence for each. Why is the "pronounceable name" result (Alter &amp; Oppenheimer 2006) considered relatively clean evidence for the fluency channel?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li><b>Affective</b>：情绪本身改变对无关结果的判断——Edmans–Garcia–Norli 2006 足球、Hirshleifer–Shumway 2003 阳光、Kamstra–Kramer–Levi 2003 SAD。</li>
+              <li><b>Cognitive</b>：加工流畅感抬升好感——mere exposure 解释 home/local/own-company 偏差；名字好念 ⇒ IPO 后收益更高。</li>
+              <li><b>干净之处</b>：公司名称的发音难度与经济基本面（几乎）正交——排除了「好公司取好名字」之类的混杂，流利度成为唯一通道。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4080 Behavioral Finance · Part 11 信念模型 · 内容依据 Lecture 9（Beliefs: Heterogeneous Beliefs, Overconfidence, Over-extrapolation, Feelings）课件整理
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

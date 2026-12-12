@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta property="og:title" content="FIN4080 行为金融学学习站"><meta property="og:description" content="CUHK-SZ FIN4080 行为金融学课程学习站：14 个 Part 的讲解、SVG 图示、自测练习与个人进度记录"><meta name="description" content="CUHK-SZ FIN4080 行为金融学课程学习站：14 个 Part 的讲解、SVG 图示、自测练习与个人进度记录"><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/7.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+<title>FIN4080 行为金融学学习站</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+/* Fallback: 若本地 MathJax 包不可用，从 jsDelivr 兜底加载。 */
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261017a"></script>
+</head>
+<body data-page="part14" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Part 14 · Lecture 11（Bounded Rationality）</div>
+      <h1>有限理性：有限注意、1/n 启发式与类别思维</h1>
+      <p>本 Part 的主题是「<b>收集与处理信息的能力有限</b>」。四个板块：<b>Limited attention</b>——注意不够 ⇒ 对新闻反应不足：财报漂移（PEAD）的三个可证伪检验、客户与人口结构新闻的慢反应、买入比卖出更依赖注意（Barber–Odean 2008）、Hong–Stein (1999) 的「新闻观察者 + 动量交易者」双代理人模型；<b>1/n 启发式</b>——Benartzi–Thaler (2001) 的「每个选项投 1/n」及其养老金配置含义；<b>nominal illusion</b>——用名义利率折现实金流；<b>categorical thinking</b>——按「类别」而非个股做预测与交易（style investing 与指数纳入后的共动）。</p>
+      <div class="tags">
+        <span>Limited Attention</span><span>PEAD</span><span>Barber–Odean 2008</span><span>Hong–Stein 1999</span><span>1/n Heuristic</span><span>Nominal Illusion</span><span>Categorical Thinking</span>
+      </div>
+    </div>
+
+    <div id="mindmap-host"></div>
+
+    <!-- ============ S1 ============ -->
+    <section id="attention-1">
+      <h2 class="sec">有限注意 I：对新闻的反应不足 <span class="badge">Underreaction to News</span></h2>
+      <div class="box def">
+        <div class="box-title">主题</div>
+        <p>因为注意有限，投资者可能对新闻<b>反应不足（underreaction）</b>。最著名的应用：<b>盈余公告后漂移（post-earnings announcement drift, PEAD）</b>——公告后价格沿公告方向缓慢移动数周。</p>
+      </div>
+      <h3 class="sub">1.1 PEAD 的三个检验（注意越少，漂移越强）</h3>
+      <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>检验</th><th>研究</th><th>逻辑与发现</th></tr></thead>
+          <tbody>
+            <tr><td><b>同期公告「挤占」注意</b></td><td>Hirshleifer, Lim &amp; Teoh (2009)</td><td>与<b>很多其他公司同日</b>公布财报的公司，投资者注意被分散 ⇒ <b>PEAD 更强</b></td></tr>
+            <tr><td><b>周五公告</b></td><td>DellaVigna &amp; Pollett (2009)</td><td>周五公布财报时市场参与/新闻关注度低 ⇒ <b>PEAD 更强</b></td></tr>
+            <tr><td><b>低成交量股票</b></td><td>Hou, Peng &amp; Xiong (2008)</td><td>交易量低的股票注意覆盖少 ⇒ <b>PEAD 更强</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub">1.2 对其他新闻的反应不足</h3>
+      <ul>
+        <li><b>客户链接（customer links）</b>：公司须披露主要客户；投资者<b>很慢</b>才意识到「客户的利好 = 关联公司的利好」（Cohen &amp; Frazzini 2008）；</li>
+        <li><b>人口结构新闻（demographic news）</b>：人口年龄结构变化对「年龄敏感型产品」公司盈利的影响，投资者消化得很慢（DellaVigna &amp; Pollett 2008）。</li>
+      </ul>
+    </section>
+
+    <!-- ============ S2 ============ -->
+    <section id="attention-2">
+      <h2 class="sec">有限注意 II：买入比卖出更依赖注意 <span class="badge">Attention &amp; Buy/Sell Asymmetry</span></h2>
+      <div class="box key">
+        <div class="box-title">主题（Barber &amp; Odean 2008）</div>
+        <p><b>注意对「买入决策」比对「卖出决策」更重要</b>——为什么？卖出要从自己的持仓里挑，持仓清单天然是个小搜索空间；而买入是从几千只股票里挑，<b>没有清单</b>，必须靠「显眼」来进入考虑集。于是：对<b>吸引注意的股票</b>（极端收益、高成交量、有新闻公告），个人投资者的<b>买入兴趣远高于卖出兴趣</b>——Barber–Odean (2008) 证实了这一不对称。（对照 Part 5 的 Rank Effect 与 Selling Fast/Buying Slow：卖出端靠启发式，买入端靠注意——两端都「不全面搜索」。）</p>
+      </div>
+    </section>
+
+    <!-- ============ S3 ============ -->
+    <section id="attention-3">
+      <h2 class="sec">有限注意 III：只处理一种信息 <span class="badge">Hong &amp; Stein 1999</span></h2>
+      <div class="box theory">
+        <div class="box-title">模型设定</div>
+        <p>因处理能力有限，投资者只盯<b>一类</b>信息：</p>
+        <ul>
+          <li><b>newswatchers（新闻观察者）</b>：只处理<b>私人信息</b>；</li>
+          <li><b>momentum traders（动量交易者）</b>：只跟踪<b>过去价格</b>，需求是过去价格变化的函数；</li>
+          <li>假设私人信息在 newswatcher 人群中<b>缓慢扩散</b>。</li>
+        </ul>
+      </div>
+      <ol class="steps">
+        <li><b>只有 newswatchers 的经济</b>：信息缓慢扩散 ⇒ 价格缓慢吸收信息 ⇒ 产生<b>动量</b>；</li>
+        <li><b>加入 momentum traders</b>：他们的需求是过去价格变化的<b>正</b>函数 ⇒ 在（好的）私人信息已被价格完全吸收之后仍<b>继续买入</b> ⇒ 把价格<b>推过基本面</b> ⇒ 产生<b>长期反转</b>；</li>
+        <li><b>一个模型同时给出动量与长期反转</b>——这正是 Part 6 对 BSV/DHS/HS 的统一要求在本框架下的兑现（HS 即本模型）。</li>
+      </ol>
+      <div class="box def">
+        <div class="box-title">实证对应：Hong, Lim &amp; Stein (2000)</div>
+        <p>检验「动量源于私人信息缓慢扩散」的预测，发现动量在以下股票中<b>更强</b>：<b>小盘股</b>与<b>分析师覆盖少</b>的股票（信息扩散更慢）；以及<b>过去的输家</b>中（坏消息扩散更慢）。</p>
+      </div>
+    </section>
+
+    <!-- ============ S4 ============ -->
+    <section id="one-over-n">
+      <h2 class="sec">1/n 启发式 <span class="badge">The 1/n Heuristic</span></h2>
+      <div class="box def">
+        <div class="box-title">Benartzi &amp; Thaler (2001)</div>
+        <p>假说：人们以<b>朴素的方式分散化</b>——给 \(n\) 个投资选项，每个投 <b>\(1/n\)</b>。实验室中让受试者在三对基金间配置：</p>
+        <ul>
+          <li>债券基金 + 股票基金 ⇒ 股票配置 <b>54%</b>；</li>
+          <li>债券基金 + 平衡基金 ⇒ 股票配置 <b>35%</b>；</li>
+          <li>股票基金 + 平衡基金 ⇒ 股票配置 <b>73%</b>。</li>
+        </ul>
+        <p>同样的经济实质，只因<b>选项呈现方式</b>不同，权益配置从 35% 跨到 73%——若按均值-方差优化，三组的答案应当一样。<b>「菜单」本身就是投资组合</b>。</p>
+      </div>
+      <div class="box key">
+        <div class="box-title">田野证据与边界</div>
+        <ul>
+          <li><b>401(k) 预测与验证</b>：计划提供的股票基金越多，股票配置应越高——在 170 个大型计划中确认；</li>
+          <li><b>Huberman &amp; Jiang (2006)</b>：用个人层面的 401(k) 配置数据发现，\(n\) 很大时 1/n 效应<b>减弱</b>（人们不会真的把 40 个基金各买 2.5%）。</li>
+        </ul>
+      </div>
+      <div class="fig" data-fig="one_over_n" data-cap="1/n 启发式：同样的经济实质，换一组基金「菜单」，股票配置从 35% 跳到 73%——菜单本身就是组合。"></div>
+    </section>
+
+    <!-- ============ S5 ============ -->
+    <section id="nominal">
+      <h2 class="sec">名义幻觉 Nominal Illusion <span class="badge">Money Illusion</span></h2>
+      <div class="box warn">
+        <div class="box-title">正确的折现 vs 幻觉</div>
+        <p>估值时应当：<b>名义现金流用名义贴现率</b>，或 <b>实际现金流用实际贴现率</b>——两者匹配。名义幻觉假说认为投资者会犯这个错：<b>用名义利率去折现实金流</b>。后果：通胀高企期（名义利率高）股票被系统性低估、通缩/低名义利率期（如 90 年代末）被高估——可解释 <b>1970 年代</b>与<b>1990 年代末</b>的股市走势。</p>
+      </div>
+    </section>
+
+    <!-- ============ S6 ============ -->
+    <section id="categorical">
+      <h2 class="sec">类别思维 Categorical Thinking <span class="badge">Style Investing</span></h2>
+      <div class="box def">
+        <div class="box-title">Mullainathan (2000)</div>
+        <p>投资者把公司归入<b>类别</b>（好/一般/差），并在<b>类别层面</b>做预测。这自然导致<b>反应不足与反应过度</b>的理论：新信息先被「类别标签」过滤，跨类别的信息被忽略（不足），类别层面的过度归纳又制造过度。</p>
+      </div>
+      <div class="box theory">
+        <div class="box-title">Barberis &amp; Shleifer (2003)：style investing</div>
+        <ul>
+          <li>两个假设：①投资者把股票归入<b>风格类别</b>（value / growth / small-cap / large-cap…）；②投资者在<b>类别层面</b>做 <b>positive-feedback trading</b>（追涨杀跌按风格做）；</li>
+          <li>预测：风格内部<b>过度共动（excessive comovement within a style）</b>、跨风格<b>共动不足（insufficient comovement across styles）</b>；</li>
+          <li>应用：孪生股的共动、价值股/小盘股的共动、大宗商品的共动。</li>
+        </ul>
+      </div>
+      <div class="box key">
+        <div class="box-title">Barberis, Shleifer &amp; Wurgler (2005)：指数纳入检验</div>
+        <p>按 B–S (2003) 预测：股票被纳入 S&amp;P 500 后，与<b>指数</b>的共动应比纳入前<b>更强</b>（它换了一个「类别」）；数据确认。<b>注意</b>：基本面没变、现金流没变，变的只是分类——共动却变了，这是「分类影响定价」的干净证据。（Part 2 的指数纳入套利也用到同一事实。）</p>
+      </div>
+      <div class="fig" data-fig="categorical" data-cap="类别思维：股票先被归入风格类别，再在类别层面追涨杀跌 ⇒ 风格内过度共动、跨风格共动不足；纳入指数后共动增强（BSW 2005）。"></div>
+    </section>
+
+    <!-- ============ S7 ============ -->
+    <section id="concepts">
+      <h2 class="sec">概念速查 <span class="badge">Concept Quick Reference</span></h2>
+
+      <details class="concept" data-concept="pead">
+        <summary class="concept-bar">
+          <span class="concept-en">PEAD and limited attention — three tests</span>
+          <span class="concept-cn">盈余公告后漂移：注意越少，漂移越强</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>Limited attention implies underreaction to earnings news: post-earnings announcement drift should be stronger exactly where attention is scarcer — firms announcing alongside many others (Hirshleifer–Lim–Teoh 2009), Friday announcements (DellaVigna–Pollett 2009), and low-volume stocks (Hou–Peng–Xiong 2008). Related: slow reaction to customer-link news (Cohen–Frazzini 2008) and demographic news (DellaVigna–Pollett 2008).</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>有限注意 ⇒ 对盈余新闻反应不足：哪里注意稀缺，PEAD 就强——同日公告拥挤（HLT 2009）、周五公告（DVP 2009）、低成交量股票（HPX 2008）。同理：客户链接利好（Cohen–Frazzini 2008）与人口结构新闻（DVP 2008）都被慢半拍消化。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">Friday-announcement drift: markets pay less attention on Fridays, so earnings news released on Friday drifts longer. <b>中文：</b>周五注意稀缺 ⇒ 周五公布的财报漂移更久——注意稀缺程度直接决定反应不足的程度。</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="concept" data-concept="one-over-n-concept">
+        <summary class="concept-bar">
+          <span class="concept-en">1/n heuristic — the menu is the portfolio</span>
+          <span class="concept-cn">1/n 启发式：菜单本身就是组合</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>Faced with n options, naive investors allocate 1/n to each. In the lab, the same economic substance yields equity shares of 54% / 35% / 73% depending only on how the fund menu is framed (bond+stock vs bond+balanced vs stock+balanced). Field confirmation: 401(k) plans offering more stock funds see higher equity allocations (170 plans); the effect weakens for large n (Huberman–Jiang 2006).</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>面对 n 个选项就各投 1/n。实验室里同样的经济实质，仅因菜单不同，股票配置为 54%/35%/73%。田野验证：提供股票基金越多的 401(k) 计划股票配置越高（170 个计划）；n 很大时效应减弱（Huberman–Jiang 2006）。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">Adding a balanced fund next to a bond fund quietly doubles most investors' equity exposure without anyone "choosing" more risk. <b>中文：</b>在债券基金旁加一个平衡基金，大部分人的权益仓位就悄悄翻倍——没有人「选择」了更多风险。</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="concept" data-concept="categorical-concept">
+        <summary class="concept-bar">
+          <span class="concept-en">Categorical thinking — style investing and comovement</span>
+          <span class="concept-cn">类别思维：风格内过度共动、跨风格共动不足</span>
+          <span class="concept-toggle">▾</span>
+        </summary>
+        <div class="concept-panel">
+          <div class="concept-grid">
+            <div class="concept-col">
+              <h5><span class="lbl lbl-en">EN</span>Explanation</h5>
+              <p>Investors forecast at the category level (Mullainathan 2000). With style categories plus category-level positive-feedback trading (Barberis–Shleifer 2003), stocks comove excessively within styles and insufficiently across styles. BSW (2005): stocks added to the S&amp;P 500 comove more with the index after inclusion — classification alone moves prices' covariance, holding cash flows fixed.</p>
+            </div>
+            <div class="concept-col">
+              <h5><span class="lbl lbl-cn">中文</span>解释</h5>
+              <p>投资者在类别层面做预测（Mullainathan 2000）。风格类别 + 类别层面追涨杀跌（Barberis–Shleifer 2003）⇒ 风格内过度共动、跨风格共动不足。BSW (2005)：纳入 S&amp;P 500 的股票纳入后与指数共动更强——现金流没变，只是分类变了。</p>
+            </div>
+          </div>
+          <div class="concept-eg">
+            <h5><span class="lbl lbl-ans">Example</span>例子作证</h5>
+            <div class="ex-card">Index inclusion: the stock's covariance with the index jumps at announcement, before any fundamentals change — the "category switch" is the only moving part. <b>中文：</b>纳入公告时股票与指数的共动立刻跳升，基本面毫无变化——「换了类别」是唯一变动量。</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ S8 ============ -->
+    <section id="exercises" data-exgroup>
+      <h2 class="sec">练习 <span class="badge">Exercises</span></h2>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Three tests of attention-based PEAD <span class="kbd">解释</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">State the three empirical tests showing that PEAD is stronger where attention is scarcer, and the economic logic common to all three. How do Cohen–Frazzini (2008) and DellaVigna–Pollett (2008) extend this beyond earnings news?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li><b>HLT 2009</b>：与其他公司同日公告 ⇒ 注意被挤占；<b>DVP 2009</b>：周五公告 ⇒ 周末前注意低；<b>HPX 2008</b>：低成交量股 ⇒ 注意覆盖少。三者共同点：外生/准外生地<b>压缩注意供给</b>，漂移随之放大——支持「反应不足源于有限注意」。</li>
+              <li><b>扩展</b>：客户链接利好（Cohen–Frazzini 2008）与人口结构变化（DellaVigna–Pollett 2008）都不属于盈余新闻，却同样被缓慢定价——有限注意是<b>一般性</b>的定价摩擦，不只作用于 PEAD。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Hong–Stein 1999 mechanism <span class="kbd">解释</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">In the Hong–Stein (1999) model, (a) why do newswatchers alone generate momentum? (b) why does adding momentum traders generate long-term reversals? (c) what evidence do Hong–Lim–Stein (2000) provide?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) 私人信息在 newswatcher 人群中缓慢扩散 ⇒ 价格分批吸收信息 ⇒ 收益正自相关（动量）。</li>
+              <li>(b) momentum traders 需求是过去价格变化的正函数 ⇒ 信息已完全进入价格后仍继续买 ⇒ 超调 ⇒ 长期反转。</li>
+              <li>(c) 动量在信息扩散更慢的股票中更强：小盘股、低分析师覆盖股；以及过去输家中更强（坏消息扩散更慢）。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Menu effects and style comovement <span class="kbd">解释</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">(a) Explain the 1/n heuristic using the 54%/35%/73% numbers and state one field confirmation and one limitation. (b) What do Barberis–Shleifer (2003) and Barberis–Shleifer–Wurgler (2005) predict about comovement, and why is index inclusion "clean" evidence for categorical thinking?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) 各投 1/n：菜单（债券+股票）⇒ 54% 权益；菜单（债券+平衡）⇒ 35%；菜单（股票+平衡）⇒ 73%——同一经济实质，只因选项不同。田野：提供股票基金越多的计划股票仓位越高（Benartzi–Thaler 2001，170 个计划）；边界：n 很大时效应减弱（Huberman–Jiang 2006）。</li>
+              <li>(b) B–S (2003)：类别内过度共动、跨类别共动不足；BSW (2005)：纳入 S&amp;P 500 后与指数共动增强。<b>干净</b>之处：纳入不改变现金流，只改变「分类」——共动立刻跳升，说明分类本身进入定价。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4080 Behavioral Finance · Part 14 有限理性 · 内容依据 Lecture 11（Bounded Rationality Approaches）课件整理
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

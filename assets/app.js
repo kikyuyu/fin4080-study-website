@@ -53,6 +53,21 @@
     ]},
     { group: "Part 9 · 显著性理论", items: [
       { id: "part9", file: "part9-salience.html", label: "Part 9 显著性理论", sub: "Allais 悖论 · BGS 模型 · ST 因子 · 实证" }
+    ]},
+    { group: "Part 10 · 其他偏好模型", items: [
+      { id: "part10", file: "part10-other-preferences.html", label: "Part 10 其他偏好", sub: "Multiple priors · 不参与 · 本土偏差 · (β,δ) 双曲折现 · 承诺装置" }
+    ]},
+    { group: "Part 11 · 信念模型", items: [
+      { id: "part11", file: "part11-beliefs.html", label: "Part 11 信念模型", sub: "异质信念 + SSC · DHS 1998 · 外推 · 经验与感受" }
+    ]},
+    { group: "Part 12 · 信念调查证据", items: [
+      { id: "part12", file: "part12-beliefs-surveys.html", label: "Part 12 信念调查证据", sub: "GS 2014 · 记忆结构 · DOX · Five Facts" }
+    ]},
+    { group: "Part 13 · 无心理学模型", items: [
+      { id: "part13", file: "part13-psychology-free.html", label: "Part 13 无心理学模型", sub: "老练/稚嫩交易 · 情绪度量 · 封闭基金之谜" }
+    ]},
+    { group: "Part 14 · 有限理性", items: [
+      { id: "part14", file: "part14-bounded-rationality.html", label: "Part 14 有限理性", sub: "有限注意 · PEAD · 1/n · 名义幻觉 · 类别思维" }
     ]}
   ];
 
@@ -66,7 +81,12 @@
     "part6": "Behavioral Models",
     "part7": "Corporate & Prescriptive",
     "part8": "PT Applications",
-    "part9": "Salience Theory"
+    "part9": "Salience Theory",
+    "part10": "Other Preferences",
+    "part11": "Belief Models",
+    "part12": "Survey Evidence",
+    "part13": "Psychology-Free Models",
+    "part14": "Bounded Rationality"
   };
 
   var current = document.body.getAttribute("data-page") || "";

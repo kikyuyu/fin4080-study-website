@@ -1082,6 +1082,217 @@
     return wrap(H, s);
   };
 
+  /* ---------- 42. Multiple priors / maxmin (Part 10) ---------- */
+  FIG.ambiguity_maxmin = function () {
+    var H = 250, s = "";
+    s += txt(340, 26, "Multiple Priors：先按最坏模型打分，再选最优行动", { size: 13, weight: 700, fill: C.navy });
+    var models = [
+      { y: 78, w: 300, lab: "π₁: 期望效用 105", fill: C.blueSoft, stroke: C.blueLine, tf: C.blue },
+      { y: 116, w: 230, lab: "π₂: 期望效用 101", fill: C.amberSoft, stroke: C.amberLine, tf: C.amber },
+      { y: 154, w: 150, lab: "π₃: 期望效用 99 ← 最坏", fill: C.redSoft, stroke: C.redLine, tf: C.red }
+    ];
+    models.forEach(function (m) {
+      s += rect(60, m.y, m.w, 28, { fill: m.fill, stroke: m.stroke, rx: 5 });
+      s += txt(70 + m.w / 2, m.y + 19, m.lab, { size: 10.5, weight: 600, fill: m.tf });
+    });
+    s += txt(250, 200, "min_{π∈Π} E_π[U(X(a))] = 99", { size: 13, weight: 700, fill: C.red });
+    s += arrow(300, 168, 268, 196, { stroke: C.red, w: 2 });
+    s += rect(430, 70, 216, 116, { fill: C.greenSoft, stroke: C.greenLine, rx: 8 });
+    s += txt(538, 94, "比较两个行动", { size: 11.5, weight: 700, fill: C.green });
+    s += txt(538, 118, "股票（最坏 99）vs", { size: 10.5, fill: C.ink });
+    s += txt(538, 138, "安全资产（确定 102）", { size: 10.5, fill: C.ink });
+    s += txt(538, 164, "max_a ⇒ 选安全资产", { size: 11, weight: 700, fill: C.navy });
+    s += txt(340, 228, "Π 越宽（越模糊）⇒ 最坏情形越差 ⇒ 选择越保守——不靠风险厌恶", { size: 10.5, weight: 600, fill: C.navy });
+    return wrap(H, s);
+  };
+
+  /* ---------- 43. Present bias (Part 10) ---------- */
+  FIG.present_bias = function () {
+    var H = 240, s = "";
+    s += txt(340, 26, "计划 vs 行动：present bias 让储蓄计划一再推迟", { size: 13, weight: 700, fill: C.navy });
+    s += line(60, 200, 620, 200, { stroke: C.axis, w: 1.4 });
+    s += arrow(600, 200, 628, 200, { stroke: C.axis, w: 1.4 });
+    var ticks = [[120, "30 岁\n制定计划"], [260, "31 岁\n「明年」变成今天"], [420, "32 岁\n再次推迟"], [560, "退休"]];
+    ticks.forEach(function (t) {
+      s += line(t[0], 196, t[0], 204, { stroke: C.axis, w: 1.4 });
+      t[1].split("\n").forEach(function (ln, i) {
+        s += txt(t[0], 220 + i * 13, ln, { size: 9.5, fill: C.muted });
+      });
+    });
+    s += rect(84, 66, 92, 30, { fill: C.blueSoft, stroke: C.blueLine, rx: 6 });
+    s += txt(130, 85, "规划者：存！", { size: 10.5, weight: 700, fill: C.blue });
+    s += rect(200, 100, 128, 34, { fill: C.redSoft, stroke: C.redLine, rx: 6 });
+    s += txt(264, 114, "执行者：先消费", { size: 10, weight: 700, fill: C.red });
+    s += txt(264, 128, "成本已变成当下", { size: 8.5, fill: C.muted });
+    s += rect(330, 92, 128, 30, { fill: C.redSoft, stroke: C.redLine, rx: 6 });
+    s += txt(394, 111, "再推迟一年…", { size: 10, weight: 700, fill: C.red });
+    s += line(176, 96, 200, 108, { stroke: C.gray, w: 1.4, dash: "4 3" });
+    s += line(330, 110, 328, 112, { stroke: C.gray, w: 1.4, dash: "4 3" });
+    s += rect(452, 58, 190, 40, { fill: C.greenSoft, stroke: C.greenLine, rx: 8 });
+    s += txt(547, 75, "承诺装置（B 类账户）", { size: 10.5, weight: 700, fill: C.green });
+    s += txt(547, 90, "sophisticated 者锁死未来的自己", { size: 8.5, fill: C.muted });
+    s += arrow(458, 112, 452, 96, { stroke: C.green, w: 1.8 });
+    return wrap(H, s);
+  };
+
+  /* ---------- 44. HB + SSC overpricing (Part 11) ---------- */
+  FIG.hb_ssc = function () {
+    var H = 252, s = "";
+    s += txt(340, 26, "异质信念 + 卖空约束：价格 = 基本面 + 转售价值", { size: 13, weight: 700, fill: C.navy });
+    s += line(60, 210, 620, 210, { stroke: C.axis, w: 1.4 });
+    s += line(340, 210, 340, 60, { stroke: C.axis, w: 1.3, dash: "5 4" });
+    s += txt(340, 226, "基本面价值 V", { size: 10, fill: C.muted });
+    /* pessimist blocked */
+    s += rect(60, 66, 170, 118, { fill: C.redSoft, stroke: C.redLine, rx: 8 });
+    s += txt(145, 88, "悲观者", { size: 11.5, weight: 700, fill: C.red });
+    s += txt(145, 110, "想做空表达观点", { size: 10, fill: C.ink });
+    s += rect(78, 122, 134, 34, { fill: "#fff", stroke: C.red, rx: 5 });
+    s += txt(145, 143, "卖空约束 ✕ 离场", { size: 10, weight: 700, fill: C.red });
+    s += txt(145, 168, "（Miller 1977）", { size: 9, fill: C.muted, italic: true });
+    /* optimist */
+    s += rect(452, 66, 170, 118, { fill: C.greenSoft, stroke: C.greenLine, rx: 8 });
+    s += txt(537, 88, "乐观者", { size: 11.5, weight: 700, fill: C.green });
+    s += txt(537, 110, "买入并定价", { size: 10, fill: C.ink });
+    s += txt(537, 132, "+ 转售给更乐观者", { size: 10, fill: C.ink });
+    s += txt(537, 152, "的期权价值", { size: 10, fill: C.ink });
+    s += txt(537, 172, "（HK 1978 / SX 2003）", { size: 9, fill: C.muted, italic: true });
+    s += dot(430, 110, 6, { fill: C.red, stroke: "#fff" });
+    s += arrow(430, 160, 430, 116, { stroke: C.red, w: 2 });
+    s += txt(415, 96, "P = V + 转售价值", { size: 11, weight: 700, fill: C.red, anchor: "end" });
+    s += txt(340, 240, "分歧越大 ⇒ 离场悲观者越多、转售期权越贵 ⇒ 高估越严重", { size: 10.5, weight: 600, fill: C.navy });
+    return wrap(H, s);
+  };
+
+  /* ---------- 45. GS2014 surveys (Part 12) ---------- */
+  FIG.gs2014 = function () {
+    var H = 252, s = "";
+    s += txt(340, 26, "六个调查：同一个底层力量；记忆按 λ≈0.56 几何衰减", { size: 13, weight: 700, fill: C.navy });
+    var names = ["Gallup", "G&H(CFO)", "AAII", "Inv.Intel", "Shiller", "Michigan"];
+    var corr = [1.0, 0.75, 0.72, 0.68, 0.81, 0.77];
+    names.forEach(function (nm, i) {
+      var x = 52 + i * 100;
+      s += rect(x, 100 - corr[i] * 56, 56, corr[i] * 56, { fill: C.blueSoft, stroke: C.blueLine, rx: 3 });
+      s += txt(x + 28, 94 - corr[i] * 56, corr[i].toFixed(2), { size: 9.5, weight: 600, fill: C.blue });
+      s += txt(x + 28, 118, nm, { size: 8.5, fill: C.ink });
+    });
+    s += line(46, 100, 640, 100, { stroke: C.axis, w: 1.3 });
+    s += txt(52, 52, "与 Gallup 预期的相关：全部 0.68–1.00 ⇒ 同一驱动 + 言行一致（资金流跟随）", { size: 10, weight: 600, fill: C.navy, anchor: "start" });
+    var lam = [1, 0.56, 0.31, 0.18, 0.1];
+    lam.forEach(function (w, i) {
+      var x = 96 + i * 90;
+      s += rect(x, 210 - w * 62, 42, w * 62, { fill: C.amberSoft, stroke: C.amberLine, rx: 3 });
+      s += txt(x + 21, 222, ["t", "t−1", "t−2", "t−3", "t−4"][i], { size: 9.5, fill: C.ink });
+    });
+    s += txt(360, 152, "预期对过去收益的权重 w_j ∝ λ^j（λ̄ = 0.56）", { size: 10, fill: C.muted });
+    s += txt(360, 240, "四个季度前的收益 ≈ 只有上季度 12% 的重要性——预期几乎由近期收益决定", { size: 10.5, weight: 600, fill: C.navy });
+    return wrap(H, s);
+  };
+
+  /* ---------- 46. DOX conditional predictability (Part 12) ---------- */
+  FIG.dox_predict = function () {
+    var H = 240, s = "";
+    s += txt(340, 26, "条件可预测性：只有高 DOX 期 D/P 才预测收益", { size: 13, weight: 700, fill: C.navy });
+    s += line(70, 200, 320, 200, { stroke: C.axis, w: 1.4 });
+    s += line(70, 200, 70, 60, { stroke: C.axis, w: 1.3 });
+    s += txt(62, 68, "E[R]", { size: 10, fill: C.muted, anchor: "end" });
+    s += txt(322, 214, "D/P", { size: 10, fill: C.muted, anchor: "end" });
+    s += path("M86,80 C140,110 210,150 300,180", { stroke: C.red, w: 2.6 });
+    s += txt(196, 96, "高 DOX：D/P ↑ ⇒ E[R] ↑（b₁ > 0 显著）", { size: 10, weight: 700, fill: C.red });
+    s += rect(380, 120, 260, 90, { fill: C.graySoft, stroke: C.gray, rx: 8 });
+    s += txt(510, 146, "低 DOX：错误定价难形成", { size: 11, weight: 700, fill: C.muted });
+    s += txt(510, 170, "D/P 失去对错误定价的度量力", { size: 10, fill: C.ink });
+    s += txt(510, 194, "预测关系不显著", { size: 10.5, weight: 700, fill: C.ink });
+    s += txt(340, 228, "直觉：高 DOX ⇒ 外推需求制造错误定价 + 预期快速改写 ⇒ D/P 均值回复更快", { size: 10.5, weight: 600, fill: C.navy });
+    return wrap(H, s);
+  };
+
+  /* ---------- 47. Five facts (Part 12) ---------- */
+  FIG.five_facts = function () {
+    var H = 250, s = "";
+    s += txt(340, 26, "Five Facts：信念 → 组合的传导远弱于模型假设", { size: 13, weight: 700, fill: C.navy });
+    var facts = [
+      ["Fact 1", "β = 0.7 ≪ Merton 2.5", C.blue, C.blueSoft, C.blueLine],
+      ["Fact 2", "广延边际不响应；集约边际响应", C.green, C.greenSoft, C.greenLine],
+      ["Fact 3", "个人异质性占面板变异 40–60%", C.purple, C.purpleSoft, C.purpleLine],
+      ["Fact 4", "现金流预期 ∝ 收益预期（+）", C.amber, C.amberSoft, C.amberLine],
+      ["Fact 5", "收益预期 ∝ 灾难概率（−）", C.red, C.redSoft, C.redLine]
+    ];
+    facts.forEach(function (f, i) {
+      var x = 40 + (i % 3) * 210, y = 48 + Math.floor(i / 3) * 92;
+      s += rect(x, y, 190, 78, { fill: f[3], stroke: f[4], rx: 8 });
+      s += txt(x + 95, y + 26, f[0], { size: 12, weight: 700, fill: f[2] });
+      var lines = f[1].length > 14 ? [f[1].slice(0, 14), f[1].slice(14)] : [f[1]];
+      lines.forEach(function (ln, j) { s += txt(x + 95, y + 50 + j * 15, ln, { size: 10, fill: C.ink }); });
+    });
+    s += rect(472, 140, 176, 78, { fill: C.navy, stroke: C.navy, rx: 8 });
+    s += txt(560, 166, "理想模型", { size: 11.5, weight: 700, fill: "#fff" });
+    s += txt(560, 186, "异质且持久 · 不频繁交易", { size: 9, fill: "#cbd5e1" });
+    s += txt(560, 202, "同意分歧 · 两类信念正相关", { size: 9, fill: "#cbd5e1" });
+    return wrap(H, s);
+  };
+
+  /* ---------- 48. CEF puzzle (Part 13) ---------- */
+  FIG.cef_puzzle = function () {
+    var H = 250, s = "";
+    s += txt(340, 26, "封闭基金四连谜：价格围绕 NAV 的情绪之旅", { size: 13, weight: 700, fill: C.navy });
+    s += line(50, 140, 630, 140, { stroke: C.axis, w: 1.3, dash: "6 4" });
+    s += txt(634, 144, "NAV", { size: 10, fill: C.muted, anchor: "start" });
+    s += path("M70,112 C110,106 140,102 168,104 C200,106 214,122 240,142 C266,162 300,150 330,158 C360,166 380,146 410,154 C440,162 460,144 490,152 C520,160 545,142 575,140", { stroke: C.blue, w: 2.4 });
+    s += dot(168, 104, 5, { fill: C.red, stroke: "#fff" });
+    s += txt(168, 88, "① 发行：+10% 溢价（创设于亢奋期）", { size: 10, weight: 700, fill: C.red });
+    s += dot(258, 156, 5, { fill: C.amber, stroke: "#fff" });
+    s += txt(258, 182, "② 120 天内：−10% 折价（补偿噪声交易者风险）", { size: 10, weight: 600, fill: C.amber });
+    s += txt(430, 122, "③ 折价随情绪波动", { size: 10, weight: 600, fill: C.purple });
+    s += dot(590, 141, 5, { fill: C.green, stroke: "#fff" });
+    s += txt(590, 168, "④ 公告终止", { size: 10, weight: 700, fill: C.green });
+    s += txt(590, 182, "⇒ 回到 NAV", { size: 9.5, fill: C.green });
+    s += txt(340, 226, "持有人面对双风险：基本面风险 + 系统性噪声交易者风险（LST 1991）", { size: 10.5, weight: 600, fill: C.navy });
+    return wrap(H, s);
+  };
+
+  /* ---------- 49. 1/n heuristic (Part 14) ---------- */
+  FIG.one_over_n = function () {
+    var H = 240, s = "";
+    s += txt(340, 26, "1/n 启发式：菜单不同 ⇒「同样的」组合变出 35%–73% 权益", { size: 13, weight: 700, fill: C.navy });
+    var groups = [
+      { x: 70, t: "债券 + 股票", eq: "50/50", val: 54, note: "股票基金占 1/2" },
+      { x: 270, t: "债券 + 平衡", eq: "50/50", val: 35, note: "平衡基金含 50% 股票 ⇒ 25%＋微调" },
+      { x: 470, t: "股票 + 平衡", eq: "50/50", val: 73, note: "50% + 25%＋微调" }
+    ];
+    groups.forEach(function (g) {
+      s += rect(g.x, 60, 160, 118, { fill: C.graySoft, stroke: C.gray, rx: 8 });
+      s += txt(g.x + 80, 82, g.t, { size: 11, weight: 700, fill: C.navy });
+      s += rect(g.x + 14, 96, 132, 26, { fill: C.blueSoft, stroke: C.blueLine, rx: 4 });
+      s += txt(g.x + 80, 113, "各投 1/2（" + g.eq + "）", { size: 9.5, fill: C.blue });
+      s += txt(g.x + 80, 142, g.note, { size: 9, fill: C.muted });
+      s += rect(g.x + 14, 158, 132, 24, { fill: C.redSoft, stroke: C.redLine, rx: 4 });
+      s += txt(g.x + 80, 174, "权益配置 ≈ " + g.val + "%", { size: 10.5, weight: 700, fill: C.red });
+    });
+    s += txt(340, 208, "经济实质完全相同 ⇒ 按均值-方差优化应得同一答案；实证 54 / 35 / 73——菜单本身就是组合", { size: 10.5, weight: 600, fill: C.navy });
+    s += txt(340, 228, "田野：401(k) 提供的股票基金越多 ⇒ 股票配置越高（Benartzi–Thaler 2001，170 个计划）", { size: 9.5, fill: C.muted });
+    return wrap(H, s);
+  };
+
+  /* ---------- 50. Categorical thinking (Part 14) ---------- */
+  FIG.categorical = function () {
+    var H = 246, s = "";
+    s += txt(340, 26, "类别思维：风格内过度共动，跨风格共动不足", { size: 13, weight: 700, fill: C.navy });
+    s += rect(50, 52, 270, 74, { fill: C.blueSoft, stroke: C.blueLine, rx: 8 });
+    s += txt(185, 74, "风格 A：价值股", { size: 11, weight: 700, fill: C.blue });
+    s += dot(100, 100, 5, { fill: C.blue }); s += dot(150, 96, 5, { fill: C.blue }); s += dot(200, 102, 5, { fill: C.blue }); s += dot(250, 97, 5, { fill: C.blue });
+    s += rect(370, 52, 270, 74, { fill: C.amberSoft, stroke: C.amberLine, rx: 8 });
+    s += txt(505, 74, "风格 B：成长股", { size: 11, weight: 700, fill: C.amber });
+    s += dot(420, 100, 5, { fill: C.amber }); s += dot(470, 95, 5, { fill: C.amber }); s += dot(520, 101, 5, { fill: C.amber }); s += dot(570, 97, 5, { fill: C.amber });
+    s += txt(185, 140, "风格内：高共动 ✓", { size: 10, weight: 700, fill: C.blue });
+    s += txt(505, 140, "风格内：高共动 ✓", { size: 10, weight: 700, fill: C.amber });
+    s += arrow(320, 90, 370, 90, { stroke: C.red, w: 2, dash: "5 4" });
+    s += txt(345, 78, "跨风格：共动弱", { size: 9.5, fill: C.red });
+    s += rect(120, 162, 440, 60, { fill: C.purpleSoft, stroke: C.purpleLine, rx: 8 });
+    s += txt(340, 184, "纳入 S&amp;P 500 ⇒ 股票「换了类别」", { size: 11, weight: 700, fill: C.purple });
+    s += txt(340, 206, "现金流没变，但与指数的共动立刻增强（Barberis–Shleifer 2003；Barberis–Shleifer–Wurgler 2005）", { size: 9.5, fill: C.ink });
+    return wrap(H, s);
+  };
+
   /* ============================================================
      Renderer
      ============================================================ */
